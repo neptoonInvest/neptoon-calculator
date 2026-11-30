@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T20:45:52.641834+00:00",
+  "updatedAt": "2026-11-30T07:01:20.505687+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 91.88,
@@ -97,8 +97,8 @@
       "timestamp": 1795797360
     },
     "MCD.US": {
-      "realtimePrice": 282.62,
-      "return": -0.003104,
+      "realtimePrice": 282.655,
+      "return": -0.0029809999999999997,
       "timestamp": 1795802400
     },
     "NKE.US": {
@@ -132,8 +132,8 @@
       "timestamp": 1795803300
     },
     "AVGO.US": {
-      "realtimePrice": 312.34,
-      "return": 0.038157,
+      "realtimePrice": 312.3,
+      "return": 0.038024,
       "timestamp": 1795802400
     },
     "TSLA.US": {
@@ -142,8 +142,8 @@
       "timestamp": 1795802400
     },
     "JPM.US": {
-      "realtimePrice": 322.96,
-      "return": 0.019638,
+      "realtimePrice": 323.17,
+      "return": 0.020301,
       "timestamp": 1795802400
     },
     "WMT.US": {
