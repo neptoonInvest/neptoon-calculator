@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T07:31:01.227950+00:00",
+  "updatedAt": "2026-12-01T07:45:47.630778+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 106.45,
@@ -118,12 +118,12 @@
     },
     "VWS.CO": {
       "realtimePrice": 163.2,
-      "return": -0.042534,
+      "return": 0.0,
       "timestamp": 1796054520
     },
     "8PSG.XETRA": {
       "realtimePrice": 321.2,
-      "return": 0.006706999999999999,
+      "return": 0.0,
       "timestamp": 1796056500
     },
     "VIX.INDX": {
@@ -163,7 +163,7 @@
     },
     "SAP.XETRA": {
       "realtimePrice": 192.36,
-      "return": -0.016765000000000002,
+      "return": 0.0,
       "timestamp": 1796056560
     },
     "SIE.XETRA": {
