@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T07:15:41.949487+00:00",
+  "updatedAt": "2026-12-02T07:31:01.347049+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 110.76,
@@ -93,7 +93,7 @@
     },
     "EUNL.XETRA": {
       "realtimePrice": 129.975,
-      "return": 0.009907000000000001,
+      "return": 0.0,
       "timestamp": 1796142900
     },
     "MCD.US": {
@@ -163,7 +163,7 @@
     },
     "SAP.XETRA": {
       "realtimePrice": 189.78,
-      "return": -0.013412,
+      "return": 0.0,
       "timestamp": 1796142900
     },
     "SIE.XETRA": {
