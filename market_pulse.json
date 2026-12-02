@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T07:31:01.347049+00:00",
+  "updatedAt": "2026-12-02T07:45:46.872495+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 110.76,
@@ -168,7 +168,7 @@
     },
     "SIE.XETRA": {
       "realtimePrice": 258.55,
-      "return": 0.022341000000000003,
+      "return": 0.0,
       "timestamp": 1796143080
     },
     "MC.PA": {
