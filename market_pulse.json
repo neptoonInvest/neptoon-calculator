@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T09:30:49.335415+00:00",
+  "updatedAt": "2026-12-02T09:45:37.474056+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 110.76,
@@ -37,19 +37,19 @@
       "timestamp": 1796158800
     },
     "RHM.XETRA": {
-      "realtimePrice": 758.3,
-      "return": -0.010310999999999999,
-      "timestamp": 1796202900
+      "realtimePrice": 757.5,
+      "return": -0.011354999999999999,
+      "timestamp": 1796203800
     },
     "NOVO-B.CO": {
-      "realtimePrice": 279.95,
-      "return": -0.015647,
-      "timestamp": 1796202840
+      "realtimePrice": 278.6,
+      "return": -0.020394000000000002,
+      "timestamp": 1796203500
     },
     "ASML.AS": {
-      "realtimePrice": 1218.6,
-      "return": 0.001973,
-      "timestamp": 1796202660
+      "realtimePrice": 1212.8,
+      "return": -0.0027960000000000003,
+      "timestamp": 1796203740
     },
     "GSPC.INDX": {
       "realtimePrice": 7404.2002,
@@ -62,19 +62,19 @@
       "timestamp": 1796163360
     },
     "LSMC.XETRA": {
-      "realtimePrice": 92.45,
-      "return": -0.019826,
-      "timestamp": 1796202240
+      "realtimePrice": 92.37,
+      "return": -0.020674,
+      "timestamp": 1796203620
     },
     "OMXC25.INDX": {
-      "realtimePrice": 2021.7952,
-      "return": 0.005603,
-      "timestamp": 1796202840
+      "realtimePrice": 2018.5811,
+      "return": 0.004004,
+      "timestamp": 1796203800
     },
     "GDAXI.INDX": {
-      "realtimePrice": 25610.8496,
-      "return": 0.002036,
-      "timestamp": 1796202900
+      "realtimePrice": 25586.3203,
+      "return": 0.001077,
+      "timestamp": 1796203800
     },
     "FTSE.INDX": {
       "realtimePrice": null,
@@ -82,19 +82,19 @@
       "timestamp": "NA"
     },
     "OMXS30.INDX": {
-      "realtimePrice": 3323.9656,
-      "return": 0.003548,
-      "timestamp": 1796202840
+      "realtimePrice": 3321.9368,
+      "return": 0.0029349999999999997,
+      "timestamp": 1796203800
     },
     "FCHI.INDX": {
-      "realtimePrice": 8284.3096,
-      "return": 0.008107,
-      "timestamp": 1796202900
+      "realtimePrice": 8279.6504,
+      "return": 0.00754,
+      "timestamp": 1796203800
     },
     "EUNL.XETRA": {
-      "realtimePrice": 129.905,
-      "return": -0.000539,
-      "timestamp": 1796202840
+      "realtimePrice": 129.785,
+      "return": -0.001462,
+      "timestamp": 1796203740
     },
     "MCD.US": {
       "realtimePrice": 271.82,
@@ -107,29 +107,29 @@
       "timestamp": 1796158800
     },
     "MAERSK-B.CO": {
-      "realtimePrice": 20650.0,
-      "return": 0.012255,
-      "timestamp": 1796202780
+      "realtimePrice": 20670.0,
+      "return": 0.013234999999999999,
+      "timestamp": 1796203620
     },
     "DANSKE.CO": {
-      "realtimePrice": 373.1,
-      "return": 0.006202999999999999,
-      "timestamp": 1796202840
+      "realtimePrice": 372.7,
+      "return": 0.005124,
+      "timestamp": 1796203800
     },
     "VWS.CO": {
-      "realtimePrice": 184.15,
-      "return": 0.041572,
-      "timestamp": 1796202780
+      "realtimePrice": 183.45,
+      "return": 0.037613,
+      "timestamp": 1796203800
     },
     "8PSG.XETRA": {
-      "realtimePrice": 321.04,
-      "return": 0.006142999999999999,
-      "timestamp": 1796202780
+      "realtimePrice": 320.92,
+      "return": 0.0057669999999999996,
+      "timestamp": 1796203800
     },
     "VIX.INDX": {
-      "realtimePrice": 19.7,
-      "return": 0.022845,
-      "timestamp": 1796202900
+      "realtimePrice": 19.82,
+      "return": 0.029076,
+      "timestamp": 1796203800
     },
     "AVGO.US": {
       "realtimePrice": 341.86,
@@ -162,19 +162,19 @@
       "timestamp": 1796159040
     },
     "SAP.XETRA": {
-      "realtimePrice": 187.32,
-      "return": -0.012962,
-      "timestamp": 1796202900
+      "realtimePrice": 187.76,
+      "return": -0.010644,
+      "timestamp": 1796203800
     },
     "SIE.XETRA": {
-      "realtimePrice": 259.5,
-      "return": 0.003674,
-      "timestamp": 1796202900
+      "realtimePrice": 258.65,
+      "return": 0.000387,
+      "timestamp": 1796203800
     },
     "MC.PA": {
-      "realtimePrice": 397.85,
-      "return": -0.00037699999999999995,
-      "timestamp": 1796202900
+      "realtimePrice": 398.95,
+      "return": 0.002387,
+      "timestamp": 1796203800
     }
   }
 }
