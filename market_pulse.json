@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T07:45:46.872495+00:00",
+  "updatedAt": "2026-12-02T08:01:05.055083+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 110.76,
@@ -63,7 +63,7 @@
     },
     "LSMC.XETRA": {
       "realtimePrice": 94.32,
-      "return": 0.038195,
+      "return": 0.0,
       "timestamp": 1796142900
     },
     "OMXC25.INDX": {
