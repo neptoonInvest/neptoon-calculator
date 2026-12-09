@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:45:51.237800+00:00",
+  "updatedAt": "2026-12-09T08:01:13.613033+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 116.8,
@@ -38,7 +38,7 @@
     },
     "RHM.XETRA": {
       "realtimePrice": 771.0,
-      "return": 0.0,
+      "return": -0.009125,
       "timestamp": 1796747820
     },
     "NOVO-B.CO": {
@@ -63,7 +63,7 @@
     },
     "LSMC.XETRA": {
       "realtimePrice": 84.26,
-      "return": -0.002014,
+      "return": 0.0,
       "timestamp": 1796747700
     },
     "OMXC25.INDX": {
@@ -163,12 +163,12 @@
     },
     "SAP.XETRA": {
       "realtimePrice": 190.94,
-      "return": 0.00909,
+      "return": 0.0,
       "timestamp": 1796747940
     },
     "SIE.XETRA": {
       "realtimePrice": 264.95,
-      "return": 0.0,
+      "return": -0.00037699999999999995,
       "timestamp": 1796747940
     },
     "MC.PA": {
