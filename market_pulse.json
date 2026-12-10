@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T07:31:02.716593+00:00",
+  "updatedAt": "2026-12-10T07:45:47.026328+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 118.47,
@@ -173,7 +173,7 @@
     },
     "MC.PA": {
       "realtimePrice": 395.85,
-      "return": 0.0020250000000000003,
+      "return": 0.0,
       "timestamp": 1796834100
     }
   }
