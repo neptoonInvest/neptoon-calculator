@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T11:45:51.050994+00:00",
+  "updatedAt": "2026-12-14T12:01:17.916938+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 121.64,
@@ -37,19 +37,19 @@
       "timestamp": 1797022800
     },
     "RHM.XETRA": {
-      "realtimePrice": 802.2,
-      "return": -0.010851,
-      "timestamp": 1797247800
+      "realtimePrice": 804.6,
+      "return": -0.007891,
+      "timestamp": 1797248700
     },
     "NOVO-B.CO": {
-      "realtimePrice": 285.0,
-      "return": -0.005409000000000001,
-      "timestamp": 1797247740
+      "realtimePrice": 285.05,
+      "return": -0.005235,
+      "timestamp": 1797248700
     },
     "ASML.AS": {
-      "realtimePrice": 1230.8,
-      "return": 0.013170999999999999,
-      "timestamp": 1797247560
+      "realtimePrice": 1230.0,
+      "return": 0.012512,
+      "timestamp": 1797248520
     },
     "GSPC.INDX": {
       "realtimePrice": 7066.1699,
@@ -67,14 +67,14 @@
       "timestamp": 1797247140
     },
     "OMXC25.INDX": {
-      "realtimePrice": 1977.2646,
-      "return": -0.003902,
-      "timestamp": 1797247800
+      "realtimePrice": 1977.1105,
+      "return": -0.00398,
+      "timestamp": 1797248760
     },
     "GDAXI.INDX": {
-      "realtimePrice": 25341.5391,
-      "return": 0.0010249999999999999,
-      "timestamp": 1797247800
+      "realtimePrice": 25367.2305,
+      "return": 0.002039,
+      "timestamp": 1797248760
     },
     "FTSE.INDX": {
       "realtimePrice": null,
@@ -82,19 +82,19 @@
       "timestamp": "NA"
     },
     "OMXS30.INDX": {
-      "realtimePrice": 3289.364,
-      "return": 0.00043200000000000004,
-      "timestamp": 1797247800
+      "realtimePrice": 3294.7183,
+      "return": 0.002061,
+      "timestamp": 1797248760
     },
     "FCHI.INDX": {
-      "realtimePrice": 8244.3301,
-      "return": 0.001706,
-      "timestamp": 1797247800
+      "realtimePrice": 8248.8203,
+      "return": 0.002251,
+      "timestamp": 1797248760
     },
     "EUNL.XETRA": {
-      "realtimePrice": 126.43,
-      "return": -0.0016189999999999998,
-      "timestamp": 1797247800
+      "realtimePrice": 126.58,
+      "return": -0.00043400000000000003,
+      "timestamp": 1797248640
     },
     "MCD.US": {
       "realtimePrice": 283.82,
@@ -107,29 +107,29 @@
       "timestamp": 1797022800
     },
     "MAERSK-B.CO": {
-      "realtimePrice": 20610.0,
-      "return": -0.009611,
-      "timestamp": 1797247260
+      "realtimePrice": 20550.0,
+      "return": -0.012494,
+      "timestamp": 1797248580
     },
     "DANSKE.CO": {
-      "realtimePrice": 361.5,
-      "return": -0.000829,
-      "timestamp": 1797247560
+      "realtimePrice": 362.3,
+      "return": 0.001382,
+      "timestamp": 1797248640
     },
     "VWS.CO": {
-      "realtimePrice": 154.5,
-      "return": -0.001938,
-      "timestamp": 1797247500
+      "realtimePrice": 154.0,
+      "return": -0.005168000000000001,
+      "timestamp": 1797248460
     },
     "8PSG.XETRA": {
-      "realtimePrice": 329.6,
-      "return": -0.00423,
-      "timestamp": 1797247740
+      "realtimePrice": 329.84,
+      "return": -0.003505,
+      "timestamp": 1797248580
     },
     "VIX.INDX": {
-      "realtimePrice": 23.41,
-      "return": 0.006882,
-      "timestamp": 1797247800
+      "realtimePrice": 23.26,
+      "return": 0.00043,
+      "timestamp": 1797248760
     },
     "AVGO.US": {
       "realtimePrice": 350.8,
@@ -162,19 +162,19 @@
       "timestamp": 1797022920
     },
     "SAP.XETRA": {
-      "realtimePrice": 183.58,
-      "return": 0.002512,
-      "timestamp": 1797247800
+      "realtimePrice": 183.8,
+      "return": 0.003713,
+      "timestamp": 1797248760
     },
     "SIE.XETRA": {
-      "realtimePrice": 259.95,
-      "return": -0.000577,
-      "timestamp": 1797247800
+      "realtimePrice": 260.55,
+      "return": 0.0017299999999999998,
+      "timestamp": 1797248760
     },
     "MC.PA": {
-      "realtimePrice": 386.5,
-      "return": -0.003866,
-      "timestamp": 1797247800
+      "realtimePrice": 387.0,
+      "return": -0.002577,
+      "timestamp": 1797248760
     }
   }
 }
