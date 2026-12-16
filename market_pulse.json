@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:00:53.200023+00:00",
+  "updatedAt": "2026-12-16T09:15:31.623780+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 129.22,
@@ -37,19 +37,19 @@
       "timestamp": 1797368400
     },
     "RHM.XETRA": {
-      "realtimePrice": 825.1,
-      "return": -0.011027,
-      "timestamp": 1797410700
+      "realtimePrice": 820.7,
+      "return": -0.016301,
+      "timestamp": 1797411600
     },
     "NOVO-B.CO": {
-      "realtimePrice": 280.25,
-      "return": 0.021505,
-      "timestamp": 1797410400
+      "realtimePrice": 280.1,
+      "return": 0.020959,
+      "timestamp": 1797411480
     },
     "ASML.AS": {
-      "realtimePrice": 1213.6,
-      "return": 0.013529,
-      "timestamp": 1797410460
+      "realtimePrice": 1217.8,
+      "return": 0.017037,
+      "timestamp": 1797411540
     },
     "GSPC.INDX": {
       "realtimePrice": 6893.46,
@@ -67,14 +67,14 @@
       "timestamp": 1797410640
     },
     "OMXC25.INDX": {
-      "realtimePrice": 1965.9497,
-      "return": 0.008676,
-      "timestamp": 1797410700
+      "realtimePrice": 1962.9167,
+      "return": 0.00712,
+      "timestamp": 1797411600
     },
     "GDAXI.INDX": {
-      "realtimePrice": 25013.8301,
-      "return": -0.005089,
-      "timestamp": 1797410700
+      "realtimePrice": 25021.2793,
+      "return": -0.004792,
+      "timestamp": 1797411600
     },
     "FTSE.INDX": {
       "realtimePrice": null,
@@ -82,19 +82,19 @@
       "timestamp": "NA"
     },
     "OMXS30.INDX": {
-      "realtimePrice": 3228.8286,
-      "return": -0.005601,
-      "timestamp": 1797410700
+      "realtimePrice": 3223.8113,
+      "return": -0.0071460000000000004,
+      "timestamp": 1797411600
     },
     "FCHI.INDX": {
-      "realtimePrice": 8062.1099,
-      "return": -0.007621,
-      "timestamp": 1797410700
+      "realtimePrice": 8064.2402,
+      "return": -0.007358,
+      "timestamp": 1797411600
     },
     "EUNL.XETRA": {
-      "realtimePrice": 124.34,
-      "return": 8e-05,
-      "timestamp": 1797410700
+      "realtimePrice": 124.305,
+      "return": -0.000201,
+      "timestamp": 1797411600
     },
     "MCD.US": {
       "realtimePrice": 282.71,
@@ -107,29 +107,29 @@
       "timestamp": 1797368400
     },
     "MAERSK-B.CO": {
-      "realtimePrice": 20250.0,
-      "return": -0.003935,
-      "timestamp": 1797410520
+      "realtimePrice": 20210.0,
+      "return": -0.005903,
+      "timestamp": 1797411480
     },
     "DANSKE.CO": {
-      "realtimePrice": 351.2,
-      "return": -0.000569,
-      "timestamp": 1797410460
+      "realtimePrice": 349.6,
+      "return": -0.005122,
+      "timestamp": 1797411480
     },
     "VWS.CO": {
-      "realtimePrice": 170.1,
-      "return": 0.08620699999999999,
-      "timestamp": 1797410640
+      "realtimePrice": 170.0,
+      "return": 0.085568,
+      "timestamp": 1797411300
     },
     "8PSG.XETRA": {
-      "realtimePrice": 328.78,
-      "return": -0.005625,
-      "timestamp": 1797410520
+      "realtimePrice": 328.76,
+      "return": -0.005686,
+      "timestamp": 1797411600
     },
     "VIX.INDX": {
-      "realtimePrice": 24.37,
-      "return": -0.040551000000000004,
-      "timestamp": 1797410700
+      "realtimePrice": 24.41,
+      "return": -0.038976000000000004,
+      "timestamp": 1797411600
     },
     "AVGO.US": {
       "realtimePrice": 349.95,
@@ -162,19 +162,19 @@
       "timestamp": 1797368520
     },
     "SAP.XETRA": {
-      "realtimePrice": 181.94,
-      "return": -0.008933,
-      "timestamp": 1797410700
+      "realtimePrice": 181.52,
+      "return": -0.011221000000000002,
+      "timestamp": 1797411600
     },
     "SIE.XETRA": {
-      "realtimePrice": 249.8,
-      "return": -0.00873,
-      "timestamp": 1797410700
+      "realtimePrice": 249.55,
+      "return": -0.009722,
+      "timestamp": 1797411600
     },
     "MC.PA": {
-      "realtimePrice": 364.35,
-      "return": -0.016334,
-      "timestamp": 1797410700
+      "realtimePrice": 364.5,
+      "return": -0.015929,
+      "timestamp": 1797411600
     }
   }
 }
