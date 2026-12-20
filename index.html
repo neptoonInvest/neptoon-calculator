@@ -14135,6 +14135,159 @@ button.nt-frontdoor-feature:hover{
   color:#4E79BD;
 }
 
+/* =====================================================
+   MYWEALTH · HISTORICAL PERFORMANCE COMPARISON
+===================================================== */
+
+.mywealth-history-nav-grid{
+  display:grid !important;
+
+  grid-template-columns:
+    minmax(0,1.5fr)
+    minmax(0,.6fr)
+    minmax(0,1fr) !important;
+
+  grid-auto-flow:row !important;
+  align-items:center !important;
+  gap:0 !important;
+
+  width:100%;
+  padding:12px;
+  box-sizing:border-box;
+
+  background:#FFFFFF;
+  border:1px solid #DCE4ED;
+}
+
+.mywealth-history-nav-grid > *{
+  grid-column:auto !important;
+  grid-row:auto !important;
+  min-width:0 !important;
+}
+
+
+/* COLUMN HEADINGS */
+
+.mywealth-history-nav-grid >
+.mywealth-history-metric-head{
+  display:block !important;
+
+  padding:4px 0 10px;
+
+  color:#64748B;
+  font-size:9px !important;
+  font-weight:500;
+  text-align:right !important;
+  text-transform:uppercase;
+}
+
+
+/* INVESTMENT LABELS */
+
+.mywealth-history-metric-label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+
+  min-width:0;
+  padding:12px 0;
+
+  color:#102744;
+  font-size:10px !important;
+  font-weight:500;
+
+  border-top:1px solid #E8EEF5;
+}
+
+
+/* COLOUR MARKERS */
+
+.mywealth-history-marker{
+  display:block;
+  width:7px;
+  height:7px;
+  flex-shrink:0;
+}
+
+.mywealth-history-marker.investment{
+  background:#4E79BD;
+}
+
+.mywealth-history-marker.benchmark{
+  background:#94A3B8;
+}
+
+
+/* PERFORMANCE VALUES */
+
+.mywealth-history-nav-grid > strong{
+  display:block;
+  padding:12px 0;
+
+  color:#102744;
+  font-size:13px !important;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  text-align:right !important;
+  white-space:nowrap;
+
+  border-top:1px solid #E8EEF5;
+}
+
+
+/* =====================================================
+   MYWEALTH · RELATIVE RETURN
+===================================================== */
+
+.mywealth-history-nav-grid >
+.mywealth-history-relative-card{
+  grid-column:1 / -1 !important;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  height:32px !important;
+  min-height:32px !important;
+
+  margin-top:6px !important;
+  padding:0 10px !important;
+  box-sizing:border-box;
+
+  background:#D6E4F3;
+}
+
+.mywealth-history-relative-card span{
+  color:#405875;
+  font-size:10px;
+  font-weight:500;
+  text-transform:uppercase;
+}
+
+#mywealth-history-relative{
+  color:#4E79BD;
+  font-size:17px !important;
+  font-weight:600;
+  line-height:1 !important;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* =====================================================
+   MYWEALTH · CINEMA CANVAS · EXPANDED HEIGHT
+===================================================== */
+
+div:has(> #mywealth-history-canvas){
+  height:345px !important;
+  min-height:345px !important;
+}
+
+#mywealth-history-canvas{
+  width:100% !important;
+  height:100% !important;
+  display:block !important;
+}
+
 </style>
 
 
@@ -19239,6 +19392,9 @@ en: {
   futureTitle: "Assets & Future Value",
   futureText:
     "See the future potential of stocks, InvestFonds and ETFs.",
+footnoteFree: "100% free",
+footnoteTrading: "No trading",
+footnoteInstall: "Install app",
 
   retirementTitle: "Wealth Plans",
   retirementText:
@@ -19261,6 +19417,9 @@ en: {
 
     intro:
       "Følg finansmarkederne, se hvad investeringer kan udvikle sig til, og forstå hvordan opsparing kan forme din fremtid.",
+footnoteFree: "100% gratis",
+footnoteTrading: "Ingen handel",
+footnoteInstall: "Installér app",
 
     marketsTitle: "Markeder",
     marketsText:
