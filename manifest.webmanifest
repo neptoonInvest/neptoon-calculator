@@ -1,9 +1,9 @@
 
 {
   "id": "/",
-  "name": "Neptoon Wealth",
-  "short_name": "Neptoon",
-  "description": "Investment strategies, portfolio analysis and wealth projections.",
+  "name": "Neptoon Viewer",
+  "short_name": "Viewer",
+  "description": "Follow financial markets, compare investments and see how your wealth could develop over time.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
