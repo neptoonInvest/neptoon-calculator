@@ -14288,6 +14288,44 @@ div:has(> #mywealth-history-canvas){
   display:block !important;
 }
 
+/* =====================================================
+   MYWEALTH · CHART HEADING
+===================================================== */
+
+.mywealth-chart-heading{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+
+  background:#FFFFFF !important;
+  padding:10px 0 10px 10px !important;
+  margin:12px 0 8px !important;
+
+  border:0 !important;
+  border-left:3px solid #4E79BD !important;
+  border-bottom:1px solid #D6E4F3 !important;
+
+  box-sizing:border-box !important;
+}
+
+#mywealth-chart-title{
+  color:#102744 !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  line-height:1.3 !important;
+  margin:0 !important;
+}
+
+#mywealth-chart-caption{
+  color:#64748B !important;
+  font-size:10px !important;
+  font-weight:400 !important;
+  white-space:nowrap !important;
+  margin:0 !important;
+}
+
+
 </style>
 
 
@@ -15499,7 +15537,7 @@ div:has(> #mywealth-history-canvas){
           NEPTOON · WEALTH ENGINE
         </div>
 
-     <h2 data-lang="mywealth">MyWealth</h2>
+     <h2 data-lang="mywealth1">MyWealth</h2>
 
       </div>
 
@@ -15536,7 +15574,7 @@ div:has(> #mywealth-history-canvas){
         min="0"
         max="30"
         step="1"
-        value="0"
+        value="10"
       />
 
       <div class="mywealth-range-labels">
@@ -17963,7 +18001,7 @@ const TXT = {
 
     mwEngineKicker: "NEPTOON · WEALTH ENGINE",
     mwWaitingStatus: "WAITING",
-    mwTimeHorizon: "Time horizon",
+    mwTimeHorizon: "",
     mwExpectedWealth: "EXPECTED WEALTH",
     mwCostImpact: "COST IMPACT",
 
@@ -17999,7 +18037,7 @@ const TXT = {
     mwVerdictMarketDescription:
       "Historical performance relative to the selected market benchmark.",
   mwModeWaiting: "WAITING",
-  mwModeStocks: "STOCKS",
+  mwModeStocks: "ASSETS",
   mwModePortfolios: "WEALTH PLANS",
 
     mwVerdictDecisionQuestion:
@@ -18086,6 +18124,7 @@ mwAccumReturn: "Acc. return",
   portfolios: "Wealth Plans",
   mywealth: "MyWealth",
   history: "Time Machine",
+ mywealth1: "Time Horizon",
 mwEmailPlaceholder : "Your email address",
   tmIntroPill: "MARKET HISTORY & PREFERENCES",
   tmIntroKicker: "UNDERSTANDING INVESTMENT RISK",
@@ -18233,7 +18272,7 @@ welcomeMethodRiskTitle: "Investeringsrisiko",
     tmDrawdown: "ÅRLIGT AFKAST",
     tmHistoricalDate: "HISTORISK DATO",
   mwModeWaiting: "AFVENTER",
-  mwModeStocks: "AKTIER",
+  mwModeStocks: "AKTIVER",
   mwModePortfolios: "INVESTERINGSPLANER",
 
     tmPlay: "AFSPIL",
@@ -18247,7 +18286,7 @@ welcomeMethodRiskTitle: "Investeringsrisiko",
       "Historiske totalafkast for S&P 500 inklusive udbytter. Nominel og inflationskorrigeret formue. Kilde: Shillers historiske data.",
 
     tmStatisticsKicker:
-      "NEPTOON WEALTH · TIDSMASKINEN",
+      "NEPTOON VIEWER · TIDSMASKINEN",
     tmStatisticsTitle: "Historiske afkast",
     tmStatisticsSubtitle:
       "S&P 500 · Udbytter geninvesteret",
@@ -18257,6 +18296,7 @@ welcomeMethodRiskTitle: "Investeringsrisiko",
     tmStatsAccumulated: "AKKUMULERET",
     tmStatsAnnualized: "ÅRLIGT AFKAST",
     tmStatsTotal: "I ALT",
+mywealth1: "Tidshorisont",
 
     tmStatisticsNote:
       "Historiske totalafkast inklusive udbytter. Årlige afkast er geometrisk beregnet. Historiske afkast er ingen garanti for fremtidige afkast.",
@@ -18269,7 +18309,7 @@ welcomeMethodRiskTitle: "Investeringsrisiko",
 
     mwEngineKicker: "NEPTOON · FORMUEMODEL",
     mwWaitingStatus: "VENTER",
-    mwTimeHorizon: "Tidshorisont",
+    mwTimeHorizon: "",
     mwExpectedWealth: "FORVENTET FORMUE",
     mwCostImpact: "OMKOSTNINGSEFFEKT",
 
@@ -18277,7 +18317,7 @@ welcomeMethodRiskTitle: "Investeringsrisiko",
     mwWaitingDescription:
       "Send op til fem investeringer fra Værdipapirer eller Investeringsplaner.",
 
-    mwChartTitle: "Forventet formue",
+    mwChartTitle: "Forventet formue (efter costs)",
     mwChartCaption: "10-årig fremskrivning",
 
     mwMarketRace: "HISTORIK OG RESULTATER",
@@ -18325,7 +18365,7 @@ plansHistorySubtitle:
   "Sammenlign op til 5 investeringsplaner. Totalafkastindeks I DKK (indeks 100). Efter omkostninger.",
 wealthPlan: "Investeringsplan",
 
-  welcome: "Velkommen",
+  welcome: "Hjem",
   assets: "Værdipapirer",
   portfolios: "Formueplaner",
   mywealth: "MinFormue",
@@ -23119,7 +23159,6 @@ async function loadMyWealthMarketRace(investment){
 
   try{
 
-    // Reuse existing history loader
     await loadInstrumentHistory();
 
     const ticker =
@@ -23127,12 +23166,17 @@ async function loadMyWealthMarketRace(investment){
         .trim()
         .toUpperCase();
 
+    const benchmarkTicker =
+      getMyWealthBenchmarkTicker(investment);
+
     const selectedHistory =
-      INSTRUMENT_HISTORY_STATE.byTicker.get(ticker) || [];
+      INSTRUMENT_HISTORY_STATE.byTicker.get(
+        ticker
+      ) || [];
 
     const benchmarkHistory =
       INSTRUMENT_HISTORY_STATE.byTicker.get(
-        "EUNL.XETRA"
+        benchmarkTicker
       ) || [];
 
     const series =
@@ -23145,6 +23189,7 @@ async function loadMyWealthMarketRace(investment){
       "MYWEALTH MARKET RACE READY",
       {
         ticker,
+        benchmarkTicker,
         selectedHistory: selectedHistory.length,
         benchmarkHistory: benchmarkHistory.length,
         observations: series.length,
@@ -23168,8 +23213,37 @@ async function loadMyWealthMarketRace(investment){
 
 }
 
+/* =====================================================
+   MYWEALTH · INSTRUMENT BENCHMARK RESOLVER
+===================================================== */
 
+function getMyWealthBenchmarkTicker(investment){
 
+  const ticker =
+    String(investment?.id ?? "")
+      .trim()
+      .toUpperCase();
+
+  const instrument =
+    (INSTRUMENT_STATE.all || []).find(x =>
+      String(x.tickerExchange || "")
+        .trim()
+        .toUpperCase() === ticker
+    );
+
+  const classNo = Number(instrument?.classNo);
+
+  const isBond =
+    instrument?.classNo != null &&
+    instrument.classNo !== "" &&
+    Number.isFinite(classNo) &&
+    classNo < 5;
+
+  return isBond
+    ? "LYQ2.XETRA"
+    : "EUNL.XETRA";
+
+}
 
 /* =====================================================
    TIME MACHINE · HISTORICAL STATISTICS
@@ -23398,6 +23472,8 @@ function selectMyWealthHistoryInvestment(investment){
 
   if(!investment) return;
 
+const da = APP.lang === "da";
+
   /* ============================================
      RESET PREVIOUS CINEMA
   ============================================ */
@@ -23482,15 +23558,23 @@ function selectMyWealthHistoryInvestment(investment){
      FIND BENCHMARK METADATA
   ============================================ */
 
-  const benchmark =
-    selectedMode === "stocks"
-      ? (INSTRUMENT_STATE.all || []).find(p =>
-          String(p.tickerExchange || "")
-            .trim()
-            .toUpperCase() === "EUNL.XETRA"
-        )
-      : null;
+/* ============================================
+   FIND BENCHMARK METADATA
+============================================ */
 
+const benchmarkTicker =
+  selectedMode === "stocks"
+    ? getMyWealthBenchmarkTicker(investment)
+    : null;
+
+const benchmark =
+  benchmarkTicker
+    ? (INSTRUMENT_STATE.all || []).find(p =>
+        String(p.tickerExchange || "")
+          .trim()
+          .toUpperCase() === benchmarkTicker
+      )
+    : null;
 
   /* ============================================
      UPDATE HISTORY STATE
@@ -23563,10 +23647,12 @@ console.log(
 
   if(benchmarkLabel){
 
-    if(selectedMode === "stocks"){
+if(selectedMode === "stocks"){
 
-      benchmarkLabel.textContent =
-        "100% iShares MSCI World (EUNL.DE) EUR";
+  benchmarkLabel.textContent =
+    benchmarkTicker === "LYQ2.XETRA"
+      ? "100% Euro Government Bonds (LYQ2.DE) EUR"
+      : "100% iShares MSCI World (EUNL.DE) EUR";
 
     }else if(selectedMode === "portfolios"){
 
@@ -23600,9 +23686,10 @@ console.log(
 
       }else{
 
-        benchmarkLabel.textContent =
-          "Model-specific benchmark";
-
+benchmarkLabel.textContent =
+  da
+    ? "Modelspecifikt benchmark"
+    : "Model-specific benchmark";
       }
 
     }
@@ -23640,18 +23727,24 @@ console.log(
      RESET VERDICT
   ============================================ */
 
-  if(status){
-    status.textContent = "PENDING";
-  }
+/* ============================================
+   RESET VERDICT
+============================================ */
 
-  if(verdictMarket){
-    verdictMarket.textContent = "Awaiting race";
-  }
+if(status){
+  status.textContent =
+    da ? "AFVENTER" : "PENDING";
+}
 
-  if(verdictDecision){
-    verdictDecision.textContent = "Evidence pending";
-  }
+if(verdictMarket){
+  verdictMarket.textContent =
+    da ? "Afventer sammenligning" : "Awaiting race";
+}
 
+if(verdictDecision){
+  verdictDecision.textContent =
+    da ? "Afventer resultat" : "Evidence pending";
+}
 
   /* ============================================
      ACTIVATE SECTION 2
