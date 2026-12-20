@@ -13882,6 +13882,59 @@ header.masthead.shell {
   display:none !important;
 }
 
+/* =====================================================
+   VIEWER · FRONTDOOR FEATURE FOOTNOTE
+===================================================== */
+
+.nt-frontdoor-footnote{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+  gap:12px;
+
+  width:100%;
+  max-width:340px;
+  margin:0 auto;
+  padding:12px 0;
+
+  background:transparent;
+}
+
+.nt-frontdoor-feature{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+
+  padding:0;
+  margin:0;
+
+  background:transparent;
+  border:0;
+  border-radius:0;
+
+  color:#405875;
+  font-size:10px;
+  font-weight:400;
+  line-height:1.4;
+  text-align:center;
+}
+
+.nt-frontdoor-feature svg{
+  width:25px;
+  height:25px;
+  color:#4E79BD;
+}
+
+button.nt-frontdoor-feature{
+  cursor:pointer;
+}
+
+button.nt-frontdoor-feature:hover{
+  color:#4E79BD;
+}
+
 </style>
 
 
@@ -16220,7 +16273,7 @@ header.masthead.shell {
 
     <div class="app-footer-brand">
 
-      <strong>NEPTOON WEALTH VIEWER</strong>
+      <strong>NEPTOON WEALTH</strong>
 
       <span data-lang="footerTagline">
         Financial modelling & investment analytics
@@ -16409,7 +16462,7 @@ header.masthead.shell {
     <header class="nt-frontdoor-header">
 
       <div class="nt-frontdoor-brand">
-        NEPTOON <span>WEALTH</span>
+        NEPTOON<span>VIEWER</span>
       </div>
 
       <button
@@ -16701,10 +16754,51 @@ header.masthead.shell {
 
       <!-- FOOTNOTE -->
 
-      <p
-        class="nt-frontdoor-footnote"
-        data-frontdoor="footnote"
-      ></p>
+<!-- FOOTNOTE -->
+
+<div class="nt-frontdoor-footnote">
+
+  <div class="nt-frontdoor-feature">
+
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.5">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8 12 3 3 5-6"/>
+    </svg>
+
+    <span data-frontdoor="footnoteFree"></span>
+
+  </div>
+
+  <div class="nt-frontdoor-feature">
+
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.5">
+      <path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/>
+      <path d="m8 12 3 3 5-6"/>
+    </svg>
+
+    <span data-frontdoor="footnoteTrading"></span>
+
+  </div>
+
+  <button
+    type="button"
+    class="nt-frontdoor-feature"
+    onclick="installWealthApp()"
+  >
+
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.5">
+      <rect x="6" y="2" width="12" height="20" rx="1"/>
+      <path d="M12 6v9m-3-3 3 3 3-3M10 19h4"/>
+    </svg>
+
+    <span data-frontdoor="footnoteInstall"></span>
+
+  </button>
+
+</div>
 
     </div>
 
@@ -16939,13 +17033,13 @@ const HERO = {
     icon: 'layers',
 
     en: [
-      'NEPTOON WEALTH · PORTFOLIOS',
+      'NEPTOON VIEWER · PORTFOLIOS',
       'Choose your Wealth Plans',
       'Find ready-made investment plans that match your risk preference.'
     ],
 
     da: [
-      'NEPTOON WEALTH · PORTEFØLJER',
+      'NEPTOON VIEWER · PORTEFØLJER',
       'Vælg dine investeringsplaner',
       'Find færdige investeringsplaner, der passer til din risikopræference.'
     ]
@@ -17667,8 +17761,12 @@ mwEmailPlaceholder : "Your email address",
   footerTagline:
     "Financial modelling & investment analytics",
 
+footnoteFree: "100% free",
+footnoteTrading: "No trading",
+footnoteInstall: "Install app",
+
   footerDisclaimer:
-    "Neptoon Wealth Calculator is a free educational tool. Expected returns, risk estimates and wealth projections are model-based illustrations, not forecasts or guarantees. Historical performance does not predict future returns. The information does not constitute personal investment advice.",
+    "Neptoon Wealth Viewer is a free educational tool. Expected returns, risk estimates and wealth projections are model-based illustrations, not forecasts or guarantees. Historical performance does not predict future returns. The information does not constitute personal investment advice.",
 
   footerDisclaimers:
     "Disclaimers",
@@ -17724,7 +17822,10 @@ terTagline:
     "Finansiel modellering og investeringsanalyse",
 
   footerDisclaimer:
-    "Neptoon Wealth Calculator er et gratis informations- og beregningsværktøj. Forventede afkast, risikoestimater og formuefremskrivninger er modelbaserede illustrationer, ikke prognoser eller garantier. Historiske afkast er ikke en pålidelig indikator for fremtidige afkast. Informationen udgør ikke personlig investeringsrådgivning.",
+    "Neptoon Wealth Viewer er et gratis informations- og beregningsværktøj. Forventede afkast, risikoestimater og formuefremskrivninger er modelbaserede illustrationer, ikke prognoser eller garantier. Historiske afkast er ikke en pålidelig indikator for fremtidige afkast. Informationen udgør ikke personlig investeringsrådgivning.",
+footnoteFree: "100% gratis",
+footnoteTrading: "Ingen handel",
+footnoteInstall: "Installér app",
 
   footerDisclaimers:
     "Ansvarsfraskrivelse",
@@ -20611,7 +20712,7 @@ function generateWealthPlanPDF(download = true){
     pdf.setTextColor(255,255,255);
 
     pdf.text(
-      "NEPTOON WEALTH",
+      "NEPTOON WEALTH VIEWER",
       LEFT,
       12
     );
