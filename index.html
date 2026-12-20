@@ -13711,22 +13711,79 @@ header.masthead.shell {
 
 
 </style>
-<link rel="manifest" href="/manifest.webmanifest">
 
-<meta name="theme-color" content="#071631">
+
+<!-- =====================================================
+     VIEWER · PWA APPLICATION METADATA
+===================================================== -->
+
+<meta name="theme-color" content="#E8EEF5">
+
+<meta name="application-name" content="Neptoon Viewer">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 
-<meta name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Viewer">
 
-<meta name="apple-mobile-web-app-title"
-      content="Neptoon Viewer">
-
-<link
-  rel="apple-touch-icon"
-  href="/icons/apple-touch-icon.png"
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="default"
 >
+
+<link rel="manifest" href="./manifest.webmanifest">
+
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+
+<!-- =====================================================
+     VIEWER · STRUCTURED DATA · JSON-LD
+===================================================== -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Neptoon Viewer",
+  "alternateName": "NEPTOONVIEWER",
+  "url": "https://viewer.neptoonwealth.com/",
+  "description": "A free European financial application for viewing and comparing stocks, ETFs, investment funds and global Wealth Plans. Follow financial markets, compare historical investment performance and see what your investments could become over time.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web, iOS, Android, Windows, macOS",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": ["en", "da"],
+  "image": "https://viewer.neptoonwealth.com/icons/icon-512.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Neptoon Wealth",
+    "url": "https://www.neptoonwealth.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "featureList": [
+    "Live financial market overview",
+    "Stock, ETF and investment fund lookup",
+    "Financial instrument comparison",
+    "Global Wealth Plan comparison",
+    "European investment provider comparison",
+    "Historical investment performance",
+    "Historical market price charts",
+    "Investment portfolio holdings",
+    "Expected investment returns",
+    "Investment risk and cost analysis",
+    "Personal wealth projections",
+    "Future wealth scenarios",
+    "Investment Time Machine",
+    "Installable mobile and desktop application"
+  ]
+}
+</script>
+
 
 </head>
 
@@ -13737,9 +13794,9 @@ header.masthead.shell {
 
 <header class="masthead shell">
 
-  <div class="brand">
-    NEPTOON <span>VIEWER</span>
-  </div>
+<div class="brand">
+  NEPTOON<span>VIEWER</span>
+</div>
 
 
 <div class="lang">
@@ -16493,6 +16550,55 @@ header.masthead.shell {
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- =====================================================
+     NW-111 · PWA INSTALLATION MODAL
+====================================================== -->
+
+<div id="nt-install-modal" hidden>
+
+  <div class="nt-install-dialog"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="nt-install-title">
+
+    <div class="nt-install-modal-head">
+
+      <span>NEPTOON<span>VIEWER</span> · INSTALLATION</span>
+
+      <button type="button"
+              id="nt-install-close"
+              aria-label="Close">
+        ×
+      </button>
+
+    </div>
+
+    <div class="nt-install-modal-body">
+
+      <h2 id="nt-install-title"></h2>
+
+      <p id="nt-install-intro"></p>
+
+      <div id="nt-install-steps"></div>
+
+      <div id="nt-install-note" hidden></div>
+
+      <div id="nt-install-status"
+           role="status"
+           aria-live="polite"
+           hidden>
+      </div>
+
+      <button type="button"
+              id="nt-install-action">
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
 
 
 <script>
@@ -33766,6 +33872,779 @@ if ("serviceWorker" in navigator) {
 
 
 <script>
+
+/* =====================================================
+   VIEWER · PWA INSTALLATION
+===================================================== */
+
+(() => {
+let ntDeferredInstallPrompt = null;
+
+
+window.addEventListener("beforeinstallprompt", event => {
+
+  event.preventDefault();
+
+  ntDeferredInstallPrompt = event;
+
+  console.log("VIEWER · PWA INSTALL AVAILABLE");
+
+});
+
+
+window.addEventListener("appinstalled", () => {
+
+  ntDeferredInstallPrompt = null;
+
+  document.querySelectorAll(".hero-install")
+    .forEach(el => el.hidden = true);
+
+  console.log("VIEWER · PWA INSTALLED");
+
+});
+
+
+/* =====================================================
+   VIEWER · ADAPTIVE PWA INSTALLATION CONTROLLER
+===================================================== */
+
+(function(){
+
+  const modal = document.getElementById("nt-install-modal");
+  const close = document.getElementById("nt-install-close");
+  const title = document.getElementById("nt-install-title");
+  const intro = document.getElementById("nt-install-intro");
+  const steps = document.getElementById("nt-install-steps");
+  const note = document.getElementById("nt-install-note");
+  const status = document.getElementById("nt-install-status");
+  const action = document.getElementById("nt-install-action");
+
+  if(!modal || !action || !close || !title ||
+     !intro || !steps || !note || !status) return;
+
+
+  /* INSTALLATION STATE */
+
+  let profileRequested = false;
+  let installing = false;
+  let installed = false;
+  let previousOverflow = "";
+  let previousFocus = null;
+
+  const ua = navigator.userAgent || "";
+
+  const isIOS =
+
+    /iPhone|iPad|iPod/i.test(ua) ||
+
+    (
+      navigator.platform === "MacIntel" &&
+      navigator.maxTouchPoints > 1
+    );
+
+  const isInAppBrowser =
+
+    /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|TikTok|BytedanceWebview|Snapchat/i
+      .test(ua);
+
+  const standaloneMedia =
+    window.matchMedia("(display-mode: standalone)");
+
+
+  function isStandalone(){
+
+    return installed ||
+           standaloneMedia.matches ||
+           navigator.standalone === true;
+
+  }
+
+
+  /* INSTALL BUTTON VISIBILITY */
+
+  function updateInstallVisibility(){
+
+    document.querySelectorAll(".hero-install")
+      .forEach(el=>{
+
+        el.hidden = isStandalone();
+
+      });
+
+  }
+
+
+  /* MODAL HELPERS */
+
+  function renderSteps(items){
+
+    steps.innerHTML = items.map((item,i)=>`
+
+      <div class="nt-install-step"
+           data-install-step="${i+1}">
+
+        <div class="nt-install-step-no">
+          ${String(i+1).padStart(2,"0")}
+        </div>
+
+        <div class="nt-install-step-text">
+
+          ${item.text}
+
+          ${item.detail ? `
+
+            <span class="nt-install-step-detail">
+              ${item.detail}
+            </span>
+
+          ` : ""}
+
+        </div>
+
+      </div>
+
+    `).join("");
+
+  }
+
+
+  function setNote(message){
+
+    note.textContent = message || "";
+    note.hidden = !message;
+
+  }
+
+
+  function setStatus(message){
+
+    status.textContent = message || "";
+    status.hidden = !message;
+
+  }
+
+
+  function setAction(label,handler){
+
+    action.textContent = label;
+    action.onclick = handler;
+    action.disabled = false;
+
+  }
+
+
+  /* =====================================================
+     APPLE · CONFIGURATION PROFILE
+  ===================================================== */
+
+  function renderIOSInstall(){
+
+    const da = APP.lang === "da";
+
+    title.textContent = da
+      ? "Installér på iPhone eller iPad"
+      : "Install on iPhone or iPad";
+
+    intro.textContent = da
+
+      ? "Få VIEWER direkte på din hjemmeskærm. Installationen er gratis og kræver nogle få trin i Apples Indstillinger."
+
+      : "Add VIEWER directly to your home screen. Installation is free and requires a few steps in Apple Settings.";
+
+
+    renderSteps([
+
+      {
+        text:"Download VIEWER"
+      },
+
+      {
+        text:da
+          ? "Åbn appen Indstillinger"
+          : "Open the Settings app",
+
+        detail:da
+          ? "Tryk på »Mere til din iPhone«, hvis denne mulighed vises."
+          : "Tap “More for Your iPhone” if this option appears."
+      },
+
+      {
+        text:da
+          ? "Tryk på »Profil hentet«"
+          : "Tap “Profile Downloaded”",
+
+        detail:da
+          ? "Hvis du ikke kan se den: Generelt → VPN og enhedshåndtering."
+          : "If you cannot see it: General → VPN & Device Management."
+      },
+
+      {
+        text:da
+          ? "Tryk på »Installér«, og følg Apples anvisninger"
+          : "Tap “Install” and follow Apple's instructions"
+      },
+
+      {
+        text:da
+          ? "Find VIEWER på hjemmeskærmen"
+          : "Find VIEWER on your home screen"
+      }
+
+    ]);
+
+
+    setNote(
+
+      da
+
+        ? "Apple kan bede dig bekræfte installationen flere gange og indtaste din adgangskode. Dette er en normal del af installationen af en konfigurationsprofil."
+
+        : "Apple may ask you to confirm installation several times and enter your device passcode. This is a normal part of installing a configuration profile."
+
+    );
+
+
+    if(profileRequested){
+
+      renderIOSNextStep();
+
+      return;
+
+    }
+
+
+    setAction(
+      "DOWNLOAD VIEWER",
+      downloadIOSProfile
+    );
+
+  }
+
+
+  function downloadIOSProfile(){
+
+    profileRequested = true;
+
+    renderIOSNextStep();
+
+    window.location.href =
+      "./neptoon-viewer_ios.mobileconfig";
+
+  }
+
+
+  function renderIOSNextStep(){
+
+    const da = APP.lang === "da";
+
+    steps.querySelectorAll(".nt-install-step")
+      .forEach(el=>el.classList.remove("is-next"));
+
+    steps.querySelector('[data-install-step="2"]')
+      ?.classList.add("is-next");
+
+
+    setStatus(
+
+      da
+
+        ? "Næste trin: Når du har accepteret download, skal du åbne Indstillinger på din enhed og fortsætte installationen."
+
+        : "Next step: After accepting the download, open Settings on your device to continue installation."
+
+    );
+
+
+    setAction(
+
+      da ? "DOWNLOAD IGEN" : "DOWNLOAD AGAIN",
+
+      downloadIOSProfile
+
+    );
+
+  }
+
+
+  /* =====================================================
+     ANDROID / DESKTOP · NATIVE INSTALLATION
+  ===================================================== */
+
+  function renderNativeInstall(){
+
+    const da = APP.lang === "da";
+
+    title.textContent = da
+      ? "Installér VIEWER"
+      : "Install VIEWER";
+
+    intro.textContent = da
+
+      ? "Få VIEWER som en gratis app direkte på din enhed. Ingen appbutik nødvendig."
+
+      : "Get VIEWER as a free app directly on your device. No app store required.";
+
+
+    renderSteps([
+
+      {
+        text:da
+          ? "Tryk på Installér nedenfor"
+          : "Tap Install below"
+      },
+
+      {
+        text:da
+          ? "Bekræft installationen i din browser"
+          : "Confirm installation in your browser"
+      },
+
+      {
+        text:da
+          ? "Åbn VIEWER som en almindelig app"
+          : "Open VIEWER like any other app"
+      }
+
+    ]);
+
+
+    setNote("");
+
+    setAction(
+
+      da ? "INSTALLÉR VIEWER" : "INSTALL VIEWER",
+
+      installNative
+
+    );
+
+  }
+
+
+  async function installNative(){
+
+    if(installing) return;
+
+    if(!ntDeferredInstallPrompt){
+
+      renderInstallModal();
+
+      return;
+
+    }
+
+
+    const prompt = ntDeferredInstallPrompt;
+
+    ntDeferredInstallPrompt = null;
+    installing = true;
+    action.disabled = true;
+
+
+    try{
+
+      await prompt.prompt();
+
+      const result = await prompt.userChoice;
+
+      console.log(
+        "VIEWER · PWA INSTALL RESULT",
+        result.outcome
+      );
+
+
+      if(result.outcome === "accepted"){
+
+        closeInstallModal();
+
+      }else{
+
+        renderInstallModal();
+
+      }
+
+    }catch(error){
+
+      console.warn("VIEWER · PWA INSTALL",error);
+
+      renderInstallModal();
+
+    }finally{
+
+      installing = false;
+      action.disabled = false;
+
+      updateInstallVisibility();
+
+    }
+
+  }
+
+
+  /* =====================================================
+     SOCIAL MEDIA · IN-APP BROWSER
+  ===================================================== */
+
+  function renderExternalBrowser(){
+
+    const da = APP.lang === "da";
+
+    const browser = isIOS ? "Safari" : "Chrome";
+
+    title.textContent = da
+      ? "Åbn i din browser"
+      : "Open in your browser";
+
+    intro.textContent = da
+
+      ? "Du har åbnet VIEWER inde i en anden app. Åbn siden i din almindelige browser for at installere VIEWER."
+
+      : "You have opened VIEWER inside another app. Open the page in your regular browser to install VIEWER.";
+
+
+    renderSteps([
+
+      {
+        text:da
+          ? "Åbn menuen i den app, du bruger"
+          : "Open the menu in your current app"
+      },
+
+      {
+        text:da
+          ? `Vælg Åbn i browser eller ${browser}`
+          : `Select Open in browser or ${browser}`
+      },
+
+      {
+        text:da
+          ? "Tryk på Viewers installationsknap"
+          : "Tap the VIEWER installation button"
+      }
+
+    ]);
+
+
+    setNote(
+
+      da
+
+        ? "Du kan også kopiere adressen og åbne den direkte i din browser."
+
+        : "You can also copy the address and open it directly in your browser."
+
+    );
+
+
+    setAction(
+
+      da ? "KOPIÉR LINK" : "COPY LINK",
+
+      async ()=>{
+
+        try{
+
+          await navigator.clipboard.writeText(
+            window.location.href
+          );
+
+          setStatus(
+
+            da
+              ? `Link kopieret. Åbn ${browser}, og indsæt adressen.`
+              : `Link copied. Open ${browser} and paste the address.`
+
+          );
+
+        }catch(error){
+
+          setStatus(window.location.href);
+
+        }
+
+      }
+
+    );
+
+  }
+
+
+  /* =====================================================
+     MANUAL BROWSER INSTALLATION
+  ===================================================== */
+
+  function renderManualInstall(){
+
+    const da = APP.lang === "da";
+
+    title.textContent = da
+      ? "Installér fra din browser"
+      : "Install from your browser";
+
+    intro.textContent = da
+
+      ? "Du kan muligvis installere VIEWER direkte fra browserens menu."
+
+      : "You may be able to install VIEWER directly from your browser menu.";
+
+
+    renderSteps([
+
+      {
+        text:da
+          ? "Åbn browserens menu"
+          : "Open your browser menu"
+      },
+
+      {
+        text:da
+          ? "Se efter Installér app eller Føj til startskærm"
+          : "Look for Install app or Add to Home Screen",
+
+        detail:da
+          ? "På computeren kan du se efter installation af Web Apps i Microsoft Edge eller Google Chrome."
+          : "On your computer, look for Web App installation in Microsoft Edge or Google Chrome."
+      },
+
+      {
+        text:da
+          ? "Bekræft installationen, hvis muligheden findes"
+          : "Confirm installation if the option is available"
+      }
+
+    ]);
+
+
+    setNote(
+
+      da
+
+        ? "Du kan også bruge alle Viewers funktioner direkte i browseren uden installation."
+
+        : "You can also use all VIEWER features directly in your browser without installation."
+
+    );
+
+
+    setAction(
+
+      da ? "FORSTÅET" : "GOT IT",
+
+      closeInstallModal
+
+    );
+
+  }
+
+
+  /* =====================================================
+     ADAPTIVE MODAL ROUTER
+  ===================================================== */
+
+  function renderInstallModal(){
+
+    setStatus("");
+    setNote("");
+
+    close.setAttribute(
+      "aria-label",
+      APP.lang === "da" ? "Luk" : "Close"
+    );
+
+
+    if(isInAppBrowser && !ntDeferredInstallPrompt){
+
+      renderExternalBrowser();
+
+      return;
+
+    }
+
+
+    if(isIOS){
+
+      renderIOSInstall();
+
+      return;
+
+    }
+
+
+    if(ntDeferredInstallPrompt){
+
+      renderNativeInstall();
+
+      return;
+
+    }
+
+
+    renderManualInstall();
+
+  }
+
+
+  /* =====================================================
+     OPEN / CLOSE MODAL
+  ===================================================== */
+
+  function openInstallModal(){
+
+    if(isStandalone()) return;
+
+    if(modal.hidden){
+
+      previousFocus = document.activeElement;
+      previousOverflow = document.body.style.overflow;
+
+    }
+
+    renderInstallModal();
+
+    modal.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    close.focus();
+
+  }
+
+
+  function closeInstallModal(){
+
+    if(modal.hidden) return;
+
+    modal.hidden = true;
+
+    document.body.style.overflow = previousOverflow;
+
+    previousFocus?.focus();
+
+  }
+
+
+  close.addEventListener(
+    "click",
+    closeInstallModal
+  );
+
+
+  modal.addEventListener("click",event=>{
+
+    if(event.target === modal){
+
+      closeInstallModal();
+
+    }
+
+  });
+
+
+  document.addEventListener("keydown",event=>{
+
+    if(modal.hidden) return;
+
+    if(event.key === "Escape"){
+
+      closeInstallModal();
+
+      return;
+
+    }
+
+    if(event.key === "Tab"){
+
+      const focusable = [
+        close,
+        ...(!action.disabled ? [action] : [])
+      ];
+
+      const first = focusable[0];
+      const last = focusable[focusable.length-1];
+
+      if(event.shiftKey && document.activeElement === first){
+
+        event.preventDefault();
+        last.focus();
+
+      }else if(!event.shiftKey && document.activeElement === last){
+
+        event.preventDefault();
+        first.focus();
+
+      }
+
+    }
+
+  });
+
+
+  /* =====================================================
+     EXISTING VIEWER INSTALL ENTRY POINT
+  ===================================================== */
+
+  window.installWealthApp = openInstallModal;
+
+
+  /* REFRESH MODAL WHEN NATIVE PROMPT BECOMES AVAILABLE */
+
+  window.addEventListener("beforeinstallprompt",()=>{
+
+    queueMicrotask(()=>{
+
+      if(!modal.hidden && !installing){
+
+        renderInstallModal();
+
+      }
+
+    });
+
+  });
+
+
+  /* =====================================================
+     INSTALLATION COMPLETED
+  ===================================================== */
+
+  window.addEventListener("appinstalled",()=>{
+
+    installed = true;
+    ntDeferredInstallPrompt = null;
+
+    closeInstallModal();
+
+    updateInstallVisibility();
+
+  });
+
+
+  standaloneMedia.addEventListener?.("change",()=>{
+
+    if(isStandalone()){
+
+      closeInstallModal();
+
+    }
+
+    updateInstallVisibility();
+
+  });
+
+
+  /* INITIAL VISIBILITY */
+
+  updateInstallVisibility();
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    updateInstallVisibility
+  );
+
+})();
+
+
+})();
 
 </script>
 
