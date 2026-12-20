@@ -10922,6 +10922,1308 @@ html.nt-history-open body{
 
   margin: 0;
 }
+
+
+
+/* =====================================================
+   ASSETS · COMPACT INVESTMENT BASKET
+===================================================== */
+
+#assets-basket {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  background: #FFFFFF;
+  color: #102744;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 10px;
+}
+
+
+/* =====================================================
+   INVESTMENT ROW
+===================================================== */
+
+#assets-basket .basket-row {
+  display: grid !important;
+
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+
+  grid-template-areas:
+    "icon identity remove"
+    ". search search";
+
+  align-items: center;
+  gap: 8px 10px;
+
+  background: #F4F7FB !important;
+  color: #102744;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 12px;
+  margin: 0;
+  min-height: 0;
+}
+
+
+/* =====================================================
+   INSTRUMENT ICON
+===================================================== */
+
+#assets-basket .row-icon {
+  grid-area: icon;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  background: transparent !important;
+  color: #4E79BD !important;
+
+  border: 0;
+  border-radius: 0;
+}
+
+#assets-basket .row-icon svg {
+  width: 21px;
+  height: 21px;
+
+  color: #4E79BD !important;
+  stroke: #4E79BD !important;
+  stroke-width: 1.7;
+}
+
+
+/* =====================================================
+   INSTRUMENT IDENTITY
+===================================================== */
+
+#assets-basket .row-identity {
+  grid-area: identity;
+  min-width: 0;
+}
+
+#assets-basket .row-name {
+  color: #102744 !important;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+
+  margin: 0 0 3px;
+}
+
+#assets-basket .row-meta {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  margin: 0;
+}
+
+
+/* =====================================================
+   REMOVE BUTTON
+===================================================== */
+
+#assets-basket [data-remove-asset] {
+  grid-area: remove;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 28px;
+  min-height: 0;
+
+  background: transparent !important;
+  color: #64748B !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+#assets-basket [data-remove-asset] svg {
+  width: 18px;
+  height: 18px;
+
+  color: #64748B !important;
+  stroke: #64748B !important;
+  stroke-width: 1.7;
+}
+
+
+/* =====================================================
+   COMPACT SEARCH INPUT
+===================================================== */
+
+#assets-basket .row-search {
+  grid-area: search;
+
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+}
+
+#assets-basket .row-search input {
+  display: block;
+
+  width: 100%;
+  height: 30px !important;
+  min-height: 30px !important;
+
+  box-sizing: border-box;
+
+  background: #FFFFFF !important;
+  color: #102744 !important;
+
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  padding: 0 10px;
+  margin: 0;
+}
+
+#assets-basket .row-search input::placeholder {
+  color: #64748B;
+  opacity: 1;
+}
+
+#assets-basket .row-search input:focus {
+  outline: none;
+  border-color: #4E79BD;
+}
+
+
+/* =====================================================
+   SEARCH SUGGESTIONS
+===================================================== */
+
+#assets-basket .suggestions {
+  background: #FFFFFF !important;
+  color: #102744 !important;
+
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+
+  box-shadow: 0 4px 12px rgba(16,39,68,0.08);
+}
+
+#assets-basket .suggestion {
+  background: #FFFFFF !important;
+  color: #102744 !important;
+
+  border: 0;
+  border-bottom: 1px solid #DCE4ED;
+  border-radius: 0;
+
+  font-size: 12px;
+  padding: 10px;
+}
+
+#assets-basket .suggestion span {
+  color: #102744 !important;
+}
+
+#assets-basket .suggestion .row-meta {
+  color: #64748B !important;
+}
+
+#assets-basket .suggestion svg {
+  color: #4E79BD !important;
+  stroke: #4E79BD !important;
+}
+
+#assets-basket .suggestion:hover {
+  background: #EDF3F9 !important;
+}
+
+
+/* =====================================================
+   BASKET FOOTER
+===================================================== */
+
+#assets-basket .basket-foot {
+  background: transparent !important;
+
+  border: 0;
+  border-radius: 0;
+
+  padding: 4px 0 0;
+  margin: 0;
+}
+
+#assets-basket .basket-foot .btnrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+
+/* ADD INVESTMENT */
+
+#assets-basket [data-add-asset] {
+  background: #FFFFFF !important;
+  color: #4E79BD !important;
+
+  border: 1px solid #4E79BD !important;
+  border-radius: 0;
+  box-shadow: none;
+
+  min-height: 34px;
+  padding: 6px 12px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* SEND TO MY WEALTH */
+
+#assets-basket [data-send="assets"] {
+  background: #102744 !important;
+  color: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  min-height: 40px;
+  padding: 8px 12px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#assets-basket [data-send="assets"] span {
+  color: #FFFFFF !important;
+}
+
+#assets-basket button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   PORTFOLIOS · COMPACT WEALTH PLAN BASKET
+===================================================== */
+
+#portfolios-basket {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  background: #FFFFFF;
+  color: #102744;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 10px;
+}
+
+
+/* =====================================================
+   WEALTH PLAN ROW
+===================================================== */
+
+#portfolios-basket .wealthplan-row {
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.6fr)
+    24px;
+
+  grid-template-areas:
+    "identity identity remove"
+    "risk model model"
+    "actions actions actions";
+
+  align-items: center;
+  gap: 10px 8px;
+
+  background: #F4F7FB !important;
+  color: #102744;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 12px;
+  margin: 0;
+  min-height: 0;
+}
+
+
+/* =====================================================
+   WEALTH PLAN IDENTITY
+===================================================== */
+
+#portfolios-basket .wealthplan-identity {
+  grid-area: identity;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+#portfolios-basket .wealthplan-name {
+  flex: 1;
+  min-width: 0;
+}
+
+#portfolios-basket .row-name {
+  color: #102744 !important;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+
+  margin: 0 0 3px;
+}
+
+#portfolios-basket .row-meta {
+  color: #64748B !important;
+
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  margin: 0;
+}
+
+
+/* =====================================================
+   PORTFOLIO ICON
+===================================================== */
+
+#portfolios-basket .row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+
+  background: transparent !important;
+  color: #4E79BD !important;
+
+  border: 0;
+  border-radius: 0;
+}
+
+#portfolios-basket .row-icon svg {
+  width: 23px;
+  height: 23px;
+
+  color: #4E79BD !important;
+  stroke: #4E79BD !important;
+  stroke-width: 1.7;
+}
+
+
+/* =====================================================
+   REMOVE PORTFOLIO
+===================================================== */
+
+#portfolios-basket .wealthplan-remove {
+  grid-area: remove;
+
+  position: static !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 28px;
+  min-height: 0;
+
+  background: transparent !important;
+  color: #64748B !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+#portfolios-basket .wealthplan-remove svg {
+  width: 18px;
+  height: 18px;
+
+  color: #64748B !important;
+  stroke: #64748B !important;
+  stroke-width: 1.7;
+}
+
+
+/* =====================================================
+   INVESTMENT PREFERENCE & MODEL
+===================================================== */
+
+#portfolios-basket .wealthplan-risk {
+  grid-area: risk;
+}
+
+#portfolios-basket .wealthplan-model {
+  grid-area: model;
+}
+
+#portfolios-basket .wealthplan-risk,
+#portfolios-basket .wealthplan-model {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+}
+
+
+/* FIELD LABELS */
+
+#portfolios-basket .wealthplan-field-label {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  margin: 0;
+}
+
+
+/* COMPACT DROPDOWNS */
+
+#portfolios-basket .wealthplan-row select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  height: 30px !important;
+  min-height: 30px !important;
+
+  box-sizing: border-box;
+
+  background-color: #FFFFFF !important;
+  color: #102744 !important;
+
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  padding: 0 8px;
+  margin: 0;
+
+  appearance: auto;
+  background-image: none !important;
+  color-scheme: light;
+
+  text-overflow: ellipsis;
+}
+
+#portfolios-basket .wealthplan-row select:focus {
+  outline: 1px solid #4E79BD;
+  border-color: #4E79BD;
+}
+
+#portfolios-basket .wealthplan-row select option {
+  background: #FFFFFF;
+  color: #102744;
+}
+
+
+/* =====================================================
+   METRICS & HOLDINGS ACTIONS
+===================================================== */
+
+#portfolios-basket .wealthplan-actions {
+  grid-area: actions;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  background: transparent !important;
+
+  border: 0;
+  border-top: 1px solid #DCE4ED;
+
+  padding: 8px 0 0;
+  margin: 0;
+}
+
+#portfolios-basket .wealthplan-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  background: transparent !important;
+  color: #4E79BD !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  min-height: 26px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  padding: 4px 2px;
+  margin: 0;
+}
+
+#portfolios-basket .wealthplan-action span {
+  color: #4E79BD !important;
+}
+
+#portfolios-basket .wealthplan-action svg {
+  width: 15px;
+  height: 15px;
+
+  color: #4E79BD !important;
+  stroke: #4E79BD !important;
+  stroke-width: 1.7;
+}
+
+
+/* ACTIVE METRICS / HOLDINGS */
+
+#portfolios-basket .wealthplan-action.active {
+  background: #DCE8F5 !important;
+  color: #102744 !important;
+
+  padding: 4px 8px;
+}
+
+#portfolios-basket .wealthplan-action.active span,
+#portfolios-basket .wealthplan-action.active svg {
+  color: #102744 !important;
+}
+
+#portfolios-basket .wealthplan-action.active svg {
+  stroke: #102744 !important;
+}
+
+
+/* =====================================================
+   BASKET FOOTER
+===================================================== */
+
+#portfolios-basket .basket-foot {
+  background: transparent !important;
+
+  border: 0;
+  border-radius: 0;
+
+  padding: 4px 0 0;
+  margin: 0;
+}
+
+#portfolios-basket .basket-foot .btnrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+
+/* =====================================================
+   ADD WEALTH PLAN
+===================================================== */
+
+#portfolios-basket [data-add-plan] {
+  background: #FFFFFF !important;
+  color: #4E79BD !important;
+
+  border: 1px solid #4E79BD !important;
+  border-radius: 0;
+  box-shadow: none;
+
+  min-height: 34px;
+  padding: 6px 12px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   SEND TO MY WEALTH
+===================================================== */
+
+#portfolios-basket [data-send="portfolios"] {
+  background: #102744 !important;
+  color: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  min-height: 40px;
+  padding: 8px 12px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#portfolios-basket [data-send="portfolios"] span {
+  color: #FFFFFF !important;
+}
+
+#portfolios-basket button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   NARROW MOBILE SCREENS
+===================================================== */
+
+@media (max-width: 380px) {
+
+  #portfolios-basket .wealthplan-row {
+    grid-template-columns: minmax(0, 1fr) 24px;
+
+    grid-template-areas:
+      "identity remove"
+      "risk risk"
+      "model model"
+      "actions actions";
+
+    gap: 8px;
+  }
+
+}
+
+/* =====================================================
+   MYWEALTH · GLOBAL EDITORIAL DESIGN
+===================================================== */
+
+#mywealth-inputs,
+#mywealth-engine,
+#mywealth-history-section {
+  background: #FFFFFF !important;
+  color: #102744 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+}
+
+#mywealth-inputs .section-heading,
+#mywealth-engine .section-heading {
+  margin: 0 0 18px;
+}
+
+#mywealth-inputs .section-heading h2,
+#mywealth-engine .section-heading h2 {
+  color: #102744 !important;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  margin: 0;
+}
+
+#mywealth-inputs .section-kicker,
+#mywealth-engine .section-kicker {
+  display: none;
+}
+
+/* =====================================================
+   MYWEALTH · STARTING POINT
+===================================================== */
+
+#mywealth-inputs .mywealth-input-row {
+  background: transparent !important;
+
+  border: 0;
+  border-radius: 0;
+
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+#mywealth-inputs .mywealth-input-row:last-child {
+  margin-bottom: 0;
+}
+
+.mywealth-input-header,
+.mywealth-horizon-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 8px;
+}
+
+.mywealth-input-header label,
+.mywealth-horizon-header > span {
+  color: #102744 !important;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#mywealth-w0-value,
+#mywealth-savings-value,
+#mywealth-horizon-value {
+  color: #4E79BD !important;
+
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1.2;
+}
+
+
+/* =====================================================
+   MYWEALTH · UNIFIED RANGE SLIDERS
+===================================================== */
+
+#page-mywealth input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: block;
+
+  width: 100%;
+  height: 5px !important;
+
+  background: #E1E7EF !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  margin: 14px 0 12px;
+  padding: 0;
+
+  cursor: pointer;
+}
+
+#page-mywealth input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 17px;
+  height: 17px;
+
+  background: #4E79BD;
+
+  border: 2px solid #FFFFFF;
+  border-radius: 0;
+
+  box-shadow: 0 0 0 1px #4E79BD;
+}
+
+#page-mywealth input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+
+  background: #4E79BD;
+
+  border: 2px solid #FFFFFF;
+  border-radius: 0;
+
+  box-shadow: 0 0 0 1px #4E79BD;
+}
+
+#page-mywealth input[type="range"]:focus-visible {
+  outline: 2px solid #4E79BD;
+  outline-offset: 6px;
+}
+
+#page-mywealth .mywealth-range-labels {
+  display: flex;
+  justify-content: space-between;
+
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 400;
+
+  margin: 0;
+}
+
+#page-mywealth .mywealth-range-labels span {
+  color: #64748B !important;
+}
+
+/* =====================================================
+   MYWEALTH · ENGINE
+===================================================== */
+
+#mywealth-mode-pill {
+  background: #EDF3F9 !important;
+  color: #4E79BD !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  padding: 6px 10px;
+}
+
+
+/* HORIZON */
+
+#mywealth-engine .mywealth-horizon {
+  background: transparent !important;
+
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0 !important;
+  margin: 0 0 20px;
+}
+
+
+/* =====================================================
+   MYWEALTH · VIEW SELECTOR
+===================================================== */
+
+#mywealth-view-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+
+  background: #F4F7FB !important;
+
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+#mywealth-view-toggle .mywealth-view-btn {
+  background: transparent !important;
+  color: #102744 !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  height: 32px !important;
+  min-height: 32px !important;
+
+  padding: 0 6px;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+#mywealth-view-toggle .mywealth-view-btn.active {
+  background: #4E79BD !important;
+  color: #FFFFFF !important;
+}
+
+#mywealth-view-toggle .mywealth-view-btn:disabled {
+  background: #F1F3F6 !important;
+  color: #94A3B8 !important;
+
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   MYWEALTH · EXPECTED WEALTH CHART
+===================================================== */
+
+#mywealth-race-section {
+  background: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+#mywealth-engine .mywealth-chart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-bottom: 12px;
+}
+
+#mywealth-chart-title {
+  color: #102744 !important;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  margin: 0;
+}
+
+#mywealth-chart-caption {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 400;
+}
+
+#mywealth-race,
+#mywealth-race-canvas {
+  background: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* =====================================================
+   MYWEALTH · WAITING STATE
+===================================================== */
+
+#mywealth-waiting {
+  background: #F4F7FB !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 20px 14px;
+}
+
+#mywealth-waiting .mywealth-waiting-symbol {
+  color: #4E79BD !important;
+  background: #EDF3F9 !important;
+
+  border-radius: 0;
+}
+
+#mywealth-waiting h3 {
+  color: #102744 !important;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#mywealth-waiting p {
+  color: #64748B !important;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   MYWEALTH · HISTORICAL MARKET RACE
+===================================================== */
+
+#mywealth-history-section .mywealth-history-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 16px;
+}
+
+.mywealth-history-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.mywealth-history-kicker {
+  color: #4E79BD !important;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  margin-bottom: 8px;
+}
+
+#mywealth-history-name {
+  color: #102744 !important;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  margin: 0 0 8px;
+}
+
+.mywealth-history-heading p {
+  color: #64748B !important;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  margin: 0;
+}
+
+#mywealth-history-period {
+  background: #EDF3F9 !important;
+  color: #4E79BD !important;
+
+  border: 0;
+  border-radius: 0;
+
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  padding: 6px 8px;
+}
+
+
+/* =====================================================
+   MARKET RACE · COMPARISON CONTROLS
+===================================================== */
+
+.mywealth-history-controls {
+  background: transparent !important;
+
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0 !important;
+  margin: 0 0 16px;
+}
+
+.mywealth-history-control-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  background: #F4F7FB !important;
+
+  border: 0;
+  border-radius: 0;
+
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.mywealth-history-control-label strong {
+  color: #102744 !important;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#mywealth-history-benchmark-label {
+  color: #64748B !important;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+
+/* COMPARISON METHOD SELECTOR */
+
+.mywealth-history-method {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+
+  background: #F4F7FB !important;
+
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+
+  margin: 0 0 10px;
+}
+
+.mywealth-history-method-btn {
+  background: transparent !important;
+  color: #102744 !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  height: 32px !important;
+  min-height: 32px !important;
+
+  padding: 0 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.mywealth-history-method-btn.active {
+  background: #4E79BD !important;
+  color: #FFFFFF !important;
+}
+
+
+/* PLAY HISTORY */
+
+#mywealth-history-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: 100%;
+
+  background: #102744 !important;
+  color: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  height: 36px !important;
+  min-height: 36px !important;
+
+  padding: 0 10px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#mywealth-history-play span {
+  color: #FFFFFF !important;
+}
+
+/* =====================================================
+   MARKET RACE · PERFORMANCE METRICS
+===================================================== */
+
+.mywealth-history-nav-grid {
+  display: grid !important;
+
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+
+  background: transparent !important;
+
+  border: 0;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.mywealth-history-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+
+  background: #F4F7FB !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 10px;
+}
+
+.mywealth-history-nav-card > span {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.mywealth-history-nav-card > strong {
+  font-size: 16px !important;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+
+/* MOBILE METRICS */
+
+@media (max-width: 600px) {
+
+  .mywealth-history-nav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mywealth-history-nav-card:last-child {
+    grid-column: 1 / -1;
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px;
+  }
+
+}
+
+
+
+
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 
@@ -21973,6 +23275,9 @@ console.log("BOOT INDEX 4");
 /* =====================================================
    ASSETS · REAL INSTRUMENT BASKET
 ===================================================== */
+/* =====================================================
+   ASSETS · REAL INSTRUMENT BASKET
+===================================================== */
 
 function renderAssets(){
 
@@ -22012,20 +23317,28 @@ function renderAssets(){
             )}
           </div>
 
-          <div>
+          <div class="row-identity">
+
             <div class="row-name">
               ${esc(name)}
             </div>
 
             <div class="row-meta">
               ${esc(ticker)}
+              · ${esc(currency)}
               · ${esc(type.toUpperCase())}
             </div>
+
           </div>
 
-          <div class="row-middle">
-            ${esc(currency)}
-          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            data-remove-asset="${i}"
+            aria-label="${APP.lang === "da" ? "Fjern" : "Remove"}"
+          >
+            ${icon("x")}
+          </button>
 
           <div class="row-search">
 
@@ -22038,15 +23351,6 @@ function renderAssets(){
             <div id="suggest-${i}"></div>
 
           </div>
-
-          <button
-            type="button"
-            class="icon-btn"
-            data-remove-asset="${i}"
-            aria-label="Remove"
-          >
-            ${icon("x")}
-          </button>
 
         </div>
 
@@ -22065,25 +23369,19 @@ function renderAssets(){
 
       <div class="basket-foot">
 
-        <p>
-          ${
-            APP.lang === "da"
-              ? "Vælg op til fem investeringer."
-              : "Select up to five investments."
-          }
-        </p>
-
         <div class="btnrow">
 
           <button
+            type="button"
             class="btn secondary"
             data-add-asset
             ${APP.assets.length >= 5 ? "disabled" : ""}
           >
-           ${APP.lang === "da" ? "+ Tilføj" : "+ Add"}
+            ${APP.lang === "da" ? "+ Tilføj" : "+ Add"}
           </button>
 
           <button
+            type="button"
             class="btn"
             data-send="assets"
             ${!APP.assets.length ? "disabled" : ""}
@@ -22094,7 +23392,7 @@ function renderAssets(){
         </div>
 
       </div>
-  `;
+    `;
 
   icons();
 
@@ -22112,6 +23410,7 @@ function renderAssets(){
   });
 
 }
+
 /* =====================================================
    10 · ASSET SEARCH DROPDOWN
 ===================================================== */
@@ -22796,13 +24095,6 @@ const choices = models
 
     <div class="basket-foot">
 
-      <p>
-        ${
-          APP.lang === "da"
-            ? "Sammenlign op til fem formueplaner."
-            : "Compare up to five Wealth Plans."
-        }
-      </p>
 
       <div class="btnrow">
 
