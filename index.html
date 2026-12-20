@@ -12221,8 +12221,840 @@ html.nt-history-open body{
 
 }
 
+/* =====================================================
+   TIME MACHINE · STATISTICS HEADER
+===================================================== */
+
+#tm-statistics .tm-statistics-head {
+  position: relative;
+
+  background: transparent !important;
+
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+#tm-statistics .tm-statistics-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+#tm-statistics .tm-statistics-title {
+  color: #102744 !important;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  margin: 0;
+}
+
+#tm-statistics-mode-pill {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #EDF3F9 !important;
+  color: #4E79BD !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  min-height: 22px;
+  padding: 4px 8px;
+  margin: 0;
+
+  white-space: nowrap;
+}
+
+#tm-statistics .tm-statistics-subtitle {
+  color: #64748B !important;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  margin: 0;
+}
+/* =====================================================
+   TIME MACHINE · LIGHT EDITORIAL DESIGN
+===================================================== */
+
+#page-history .tm-intro,
+#page-history .tm-cinema,
+#page-history .tm-controls,
+#page-history .tm-statistics {
+  background: #FFFFFF !important;
+  color: #102744 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 14px !important;
+  margin-bottom: 12px !important;
+}
 
 
+/* =====================================================
+   INTRODUCTION
+===================================================== */
+
+#page-history .tm-intro-pill {
+  display: none;
+}
+
+#page-history .tm-title {
+  color: #102744 !important;
+
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  margin: 0 0 10px;
+}
+
+#page-history .tm-subtitle {
+  color: #53657A !important;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+
+  margin: 0 0 12px;
+}
+
+#page-history .tm-intro-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #4E79BD !important;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  margin: 0;
+}
+
+#page-history .tm-intro-action svg {
+  color: #4E79BD !important;
+  stroke: #4E79BD !important;
+
+  width: 18px;
+  height: 18px;
+}
+
+
+/* =====================================================
+   CHAPTER NAVIGATION
+===================================================== */
+
+#page-history .tm-chapter-nav {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+
+  align-items: center;
+  gap: 8px;
+
+  margin: 0 0 16px;
+}
+
+#page-history .tm-chapter-center {
+  text-align: center;
+}
+
+#page-history .tm-chapter-kicker {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+#page-history .tm-chapter-period {
+  color: #102744 !important;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  margin: 4px 0;
+}
+
+#page-history .tm-chapter-label {
+  color: #4E79BD !important;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#page-history .tm-chapter-arrow {
+  background: #4E79BD !important;
+  color: #FFFFFF !important;
+
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0;
+  font-size: 16px;
+}
+
+#page-history .tm-chapter-arrow:disabled {
+  background: #EDF3F9 !important;
+  color: #94A3B8 !important;
+
+  opacity: 1;
+}
+
+
+/* =====================================================
+   LIVE FINANCIAL METRICS
+===================================================== */
+
+#page-history .tm-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 5px;
+  margin: 0 0 16px;
+}
+
+#page-history .tm-metric {
+  background: #F4F7FB !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 12px 4px;
+  text-align: center;
+}
+
+#page-history .tm-metric-label {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+
+  margin-bottom: 7px;
+}
+
+#page-history .tm-metric-value {
+  color: #102744;
+
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#page-history #tm-wealth {
+  color: #102744 !important;
+}
+
+
+/* =====================================================
+   HISTORICAL DATE
+===================================================== */
+
+#page-history .tm-date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin: 0 0 8px;
+}
+
+#page-history .tm-date-label {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+#page-history .tm-current-date {
+  color: #102744 !important;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   CHART SURFACE
+===================================================== */
+
+#page-history .tm-chart-wrap,
+#history-canvas {
+  background: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* =====================================================
+   NOMINAL / REAL SELECTOR
+===================================================== */
+
+#page-history .tm-return-mode {
+  background: transparent !important;
+
+  border: 0;
+  padding: 0;
+  margin: 10px 0 16px;
+}
+
+#page-history .tm-mode-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 0;
+
+  background: #F4F7FB !important;
+
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+}
+
+#page-history .tm-mode-btn {
+  background: transparent !important;
+  color: #102744 !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  height: 30px !important;
+  min-height: 30px !important;
+
+  padding: 0;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+#page-history .tm-mode-btn.active {
+  background: #4E79BD !important;
+  color: #FFFFFF !important;
+}
+
+
+/* =====================================================
+   PLAYBACK PROGRESS
+===================================================== */
+
+#page-history .tm-progress-wrap {
+  background: transparent !important;
+
+  border: 0;
+  padding: 4px 0 0;
+  margin: 0;
+}
+
+#tm-progress {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 100%;
+  height: 5px !important;
+
+  background: #DCE4ED !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  margin: 10px 0 12px;
+  padding: 0;
+}
+
+#tm-progress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 17px;
+  height: 17px;
+
+  background: #4E79BD;
+
+  border: 2px solid #FFFFFF;
+  border-radius: 0;
+
+  box-shadow: 0 0 0 1px #4E79BD;
+}
+
+#tm-progress::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+
+  background: #4E79BD;
+
+  border: 2px solid #FFFFFF;
+  border-radius: 0;
+
+  box-shadow: 0 0 0 1px #4E79BD;
+}
+
+#page-history .tm-progress-labels {
+  display: flex;
+  justify-content: space-between;
+
+  color: #64748B !important;
+
+  font-size: 10px;
+}
+
+#page-history .tm-progress-labels span {
+  color: #64748B !important;
+}
+
+
+/* =====================================================
+   PLAYBACK CONTROLS
+===================================================== */
+
+#page-history .tm-playback-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(112px, 1fr);
+
+  align-items: center;
+  gap: 6px;
+}
+
+#page-history .tm-replay-btn,
+#page-history .tm-play-btn,
+#page-history .tm-speed {
+  height: 34px !important;
+  min-height: 34px !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0;
+}
+
+#page-history .tm-replay-btn {
+  width: 34px;
+
+  background: #EDF3F9 !important;
+  color: #102744 !important;
+
+  font-size: 22px;
+}
+
+#page-history .tm-play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 100%;
+
+  background: #102744 !important;
+  color: #FFFFFF !important;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#page-history .tm-play-btn span {
+  color: #FFFFFF !important;
+}
+
+#page-history .tm-speed-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 0;
+
+  background: #F4F7FB !important;
+
+  border: 0;
+  border-radius: 0;
+}
+
+#page-history .tm-speed {
+  background: transparent !important;
+  color: #102744 !important;
+
+  width: 100%;
+  min-width: 0;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+#page-history .tm-speed.active {
+  background: #4E79BD !important;
+  color: #FFFFFF !important;
+}
+
+
+/* =====================================================
+   EDUCATIONAL MESSAGE
+===================================================== */
+
+#page-history .tm-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #EDF3F9 !important;
+
+  border: 0;
+  border-left: 3px solid #4E79BD;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+#page-history .tm-message-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+
+  background: transparent !important;
+  color: #4E79BD !important;
+
+  border: 1px solid #4E79BD;
+  border-radius: 0;
+
+  font-size: 15px;
+}
+
+#page-history .tm-message p {
+  color: #102744 !important;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* =====================================================
+   DATA SOURCE
+===================================================== */
+
+#page-history .tm-footnote {
+  background: #FFFFFF !important;
+
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+#page-history .tm-footnote p {
+  color: #64748B !important;
+
+  font-size: 10px;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* =====================================================
+   HISTORICAL STATISTICS TABLE
+===================================================== */
+
+#tm-statistics .tm-statistics-scroll {
+  background: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+
+  overflow-x: auto;
+}
+
+#tm-statistics .tm-statistics-table {
+  width: 100%;
+
+  background: #FFFFFF !important;
+
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  font-size: 11px;
+}
+
+#tm-statistics .tm-statistics-table th {
+  background: #FFFFFF !important;
+  color: #64748B !important;
+
+  border: 0;
+  border-bottom: 1px solid #DCE4ED;
+
+  font-size: 9px;
+  font-weight: 500;
+
+  padding: 10px 4px;
+
+  white-space: normal;
+  text-align: left;
+}
+
+#tm-statistics .tm-statistics-table td {
+  border: 0;
+  border-bottom: 1px solid #E1E7EF;
+
+  padding: 10px 4px;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+#tm-statistics .tm-statistics-table td:first-child {
+  color: #102744 !important;
+  white-space: nowrap;
+}
+
+#tm-statistics .tm-statistics-table td:nth-child(2) {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 400;
+}
+
+#tm-statistics .tm-stats-number {
+  text-align: right !important;
+
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#tm-statistics tbody tr {
+  background: #FFFFFF !important;
+}
+
+#tm-statistics tbody tr.active,
+#tm-statistics tbody tr.selected {
+  background: #EDF3F9 !important;
+}
+
+#tm-statistics .tm-statistics-total {
+  background: #EDF3F9 !important;
+}
+
+#tm-statistics .tm-statistics-total td {
+  border-top: 2px solid #4E79BD;
+  border-bottom: 0;
+
+  font-weight: 600;
+}
+
+#tm-statistics .tm-statistics-note {
+  color: #64748B !important;
+
+  font-size: 10px;
+  line-height: 1.6;
+
+  margin: 14px 0 0;
+}
+
+/* =====================================================
+   TIME MACHINE · HISTORICAL STATISTICS TABLE
+===================================================== */
+
+#tm-statistics .tm-statistics-scroll {
+  background: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+
+  overflow-x: auto;
+}
+
+#tm-statistics .tm-statistics-table {
+  width: 100%;
+  min-width: 0;
+
+  background: #FFFFFF !important;
+
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  table-layout: auto;
+
+  font-size: 11px;
+}
+
+
+/* TABLE HEADER */
+
+#tm-statistics .tm-statistics-table th {
+  background: #FFFFFF !important;
+  color: #64748B !important;
+
+  border: 0;
+  border-bottom: 1px solid #DCE4ED;
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0;
+
+  padding: 8px 5px;
+
+  white-space: normal;
+  text-align: left;
+}
+
+#tm-statistics .tm-statistics-table th:first-child {
+  width: 46%;
+}
+
+
+/* TABLE ROWS */
+
+#tm-statistics .tm-statistics-table td {
+  background: transparent !important;
+
+  border: 0;
+  border-bottom: 1px solid #E1E7EF;
+
+  padding: 9px 5px;
+
+  vertical-align: middle;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+
+/* PERIOD & HISTORICAL ERA */
+
+#tm-statistics .tm-stats-identity {
+  white-space: normal;
+}
+
+#tm-statistics .tm-stats-period {
+  color: #102744 !important;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  margin-bottom: 2px;
+}
+
+#tm-statistics .tm-stats-era {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  white-space: normal;
+}
+
+
+/* FINANCIAL RETURNS */
+
+#tm-statistics .tm-stats-number {
+  color: #102744;
+
+  text-align: right !important;
+
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+#tm-statistics th.tm-stats-number {
+  font-size: 9px;
+  white-space: normal;
+}
+
+#tm-statistics .tm-stats-number.positive {
+  color: #16805C !important;
+}
+
+#tm-statistics .tm-stats-number.negative {
+  color: #B83C49 !important;
+}
+
+
+/* SELECTED CHAPTER */
+
+#tm-statistics tbody tr {
+  background: #FFFFFF !important;
+
+  cursor: pointer;
+}
+
+#tm-statistics tbody tr.active,
+#tm-statistics tbody tr.selected {
+  background: #EDF3F9 !important;
+}
+
+#tm-statistics tbody tr.active td:first-child {
+  box-shadow: inset 3px 0 0 #4E79BD;
+}
+
+
+/* TOTAL HISTORICAL RETURN */
+
+#tm-statistics .tm-statistics-total {
+  background: #EDF3F9 !important;
+}
+
+#tm-statistics .tm-statistics-total td {
+  border-top: 2px solid #4E79BD;
+  border-bottom: 0;
+
+  padding: 12px 5px;
+
+  font-weight: 600;
+}
+
+
+/* METHODOLOGY NOTE */
+
+#tm-statistics .tm-statistics-note {
+  color: #64748B !important;
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  margin: 14px 0 0;
+}
 
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -14348,26 +15180,23 @@ html.nt-history-open body{
 
 <div class="tm-statistics-head">
 
-  <span
-    class="tm-statistics-pill"
-    id="tm-statistics-mode-pill"
-  >
-    NOMINAL
-  </span>
+  <div class="tm-statistics-title-row">
 
-  <div
-    class="tm-statistics-kicker"
-    data-lang="tmStatisticsKicker"
-  >
-    NEPTOON WEALTH · TIME MACHINE
+    <h2
+      class="tm-statistics-title"
+      data-lang="tmStatisticsTitle"
+    >
+      Historical Returns
+    </h2>
+
+    <span
+      class="tm-statistics-pill"
+      id="tm-statistics-mode-pill"
+    >
+      NOMINAL
+    </span>
+
   </div>
-
-  <h2
-    class="tm-statistics-title"
-    data-lang="tmStatisticsTitle"
-  >
-    Historical Returns
-  </h2>
 
   <p
     class="tm-statistics-subtitle"
@@ -14378,38 +15207,35 @@ html.nt-history-open body{
 
 </div>
 
-
     <div class="tm-statistics-scroll">
 
       <table class="tm-statistics-table">
 
-        <thead>
-          <tr>
+<thead>
 
-            <th data-lang="tmStatsPeriod">
-              PERIOD
-            </th>
+  <tr>
 
-            <th data-lang="tmStatsEra">
-              HISTORICAL ERA
-            </th>
+    <th data-lang="tmStatsPeriod">
+      PERIOD
+    </th>
 
-            <th
-              class="tm-stats-number"
-              data-lang="tmStatsAccumulated"
-            >
-              ACCUMULATED
-            </th>
+    <th
+      class="tm-stats-number"
+      data-lang="tmStatsAccumulated"
+    >
+      ACCUMULATED
+    </th>
 
-            <th
-              class="tm-stats-number"
-              data-lang="tmStatsAnnualized"
-            >
-              ANNUALIZED
-            </th>
+    <th
+      class="tm-stats-number"
+      data-lang="tmStatsAnnualized"
+    >
+      ANNUALIZED
+    </th>
 
-          </tr>
-        </thead>
+  </tr>
+
+</thead>
 
 
         <tbody id="tm-statistics-body">
@@ -14417,36 +15243,47 @@ html.nt-history-open body{
         </tbody>
 
 
-        <tfoot>
-          <tr class="tm-statistics-total">
+        
+<tfoot>
 
-            <td
-              id="tm-stats-total-period"
-              data-lang="tmStatsTotal"
-            >
-              TOTAL
-            </td>
+  <tr class="tm-statistics-total">
 
-            <td id="tm-stats-total-label">
-              1900–present
-            </td>
+    <td class="tm-stats-identity">
 
-            <td
-              class="tm-stats-number"
-              id="tm-stats-total-return"
-            >
-              —
-            </td>
+      <div
+        class="tm-stats-period"
+        id="tm-stats-total-period"
+        data-lang="tmStatsTotal"
+      >
+        TOTAL
+      </div>
 
-            <td
-              class="tm-stats-number"
-              id="tm-stats-total-annualized"
-            >
-              —
-            </td>
+      <div
+        class="tm-stats-era"
+        id="tm-stats-total-label"
+      >
+        1900–present
+      </div>
 
-          </tr>
-        </tfoot>
+    </td>
+
+    <td
+      class="tm-stats-number"
+      id="tm-stats-total-return"
+    >
+      —
+    </td>
+
+    <td
+      class="tm-stats-number"
+      id="tm-stats-total-annualized"
+    >
+      —
+    </td>
+
+  </tr>
+
+</tfoot>
 
       </table>
 
@@ -20175,11 +21012,10 @@ if(modePill){
 
   modePill.textContent =
     APP.lang === "da"
-      ? (isReal ? "REALE AFKAST" : "NOMINELLE AFKAST")
-      : (isReal ? "REAL RETURNS" : "NOMINAL RETURNS");
+      ? (isReal ? "REAL" : "NOMINEL")
+      : (isReal ? "REAL" : "NOMINAL");
 
 }
-
 
 
 
@@ -20241,14 +21077,17 @@ if(modePill){
         role="button"
         aria-label="${chapter.period}"
       >
+<td class="tm-stats-identity">
 
-        <td>
-          ${chapter.period}
-        </td>
+  <div class="tm-stats-period">
+    ${chapter.period}
+  </div>
 
-        <td class="tm-stats-era">
-          ${era}
-        </td>
+  <div class="tm-stats-era">
+    ${era}
+  </div>
+
+</td>
 
         <td class="tm-stats-number ${returnClass(accumulated)}">
           ${formatReturn(accumulated)}
