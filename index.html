@@ -13709,6 +13709,178 @@ header.masthead.shell {
 
 }
 
+/* =====================================================
+   VIEWER · INSTALLATION MODAL
+===================================================== */
+
+#nt-install-modal[hidden],
+#nt-install-modal [hidden]{
+  display:none !important;
+}
+
+#nt-install-modal{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:18px;
+  box-sizing:border-box;
+
+  background:rgba(16,39,68,.38);
+}
+
+.nt-install-dialog{
+  width:100%;
+  max-width:380px;
+  max-height:calc(100dvh - 36px);
+  overflow-y:auto;
+
+  background:#FFFFFF;
+  color:#102744;
+  border:1px solid #BACCE0;
+  border-radius:0;
+  box-sizing:border-box;
+}
+
+.nt-install-modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:16px 20px;
+  background:#D6E4F3;
+  color:#102744;
+
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+#nt-install-close{
+  width:24px;
+  height:24px;
+  min-height:0;
+  padding:0;
+
+  background:transparent;
+  color:#102744;
+  border:0;
+  border-radius:0;
+
+  font-size:20px;
+  cursor:pointer;
+}
+
+.nt-install-modal-body{
+  padding:20px;
+}
+
+#nt-install-title{
+  font-size:21px;
+  font-weight:400;
+  line-height:1.3;
+  color:#102744;
+  margin:0 0 12px;
+}
+
+#nt-install-intro{
+  font-size:12px;
+  line-height:1.7;
+  color:#405875;
+  margin:0 0 20px;
+}
+
+.nt-install-step{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  padding:10px 0;
+  border-bottom:1px solid #E8EEF5;
+}
+
+.nt-install-step-no{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+
+  background:#D6E4F3;
+  color:#102744;
+  font-size:10px;
+}
+
+.nt-install-step-text{
+  font-size:12px;
+  line-height:1.5;
+  color:#102744;
+}
+
+.nt-install-step-detail{
+  display:block;
+  margin-top:4px;
+  font-size:10px;
+  line-height:1.5;
+  color:#405875;
+}
+
+.nt-install-step.is-next{
+  background:#F0F4F8;
+}
+
+.nt-install-step.is-next .nt-install-step-no{
+  background:#4E79BD;
+  color:#FFFFFF;
+}
+
+#nt-install-note,
+#nt-install-status{
+  padding:12px;
+  margin-top:16px;
+  font-size:11px;
+  line-height:1.6;
+  color:#102744;
+  overflow-wrap:anywhere;
+}
+
+#nt-install-note{
+  background:#F5F1E9;
+}
+
+#nt-install-status{
+  background:#E8EFEB;
+}
+
+#nt-install-action{
+  width:100%;
+  height:36px;
+  margin-top:18px;
+
+  background:#4E79BD;
+  color:#FFFFFF;
+
+  border:0;
+  border-radius:0;
+
+  font-size:11px;
+  font-weight:400;
+  cursor:pointer;
+}
+
+#nt-install-action:disabled{
+  opacity:.5;
+  cursor:default;
+}
+
+.hero-install[hidden]{
+  display:none !important;
+}
 
 </style>
 
