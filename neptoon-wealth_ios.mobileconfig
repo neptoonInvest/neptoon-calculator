@@ -910,29 +910,29 @@
 			<key>IsRemovable</key>
 			<true/>
 			<key>Label</key>
-			<string>Neptoon Wealth</string>
+			<string>Neptoon Viewer</string>
 			<key>PayloadDisplayName</key>
-			<string>Neptoon Wealth Investor</string>
+			<string>Neptoon Viewer</string>
 			<key>PayloadIdentifier</key>
-			<string>com.neptoonwealth.investor.webclip</string>
+			<string>com.neptoonwealth.viewer.webclip</string>
 			<key>PayloadType</key>
 			<string>com.apple.webClip.managed</string>
 			<key>PayloadUUID</key>
-			<string>B83290C7-BCB4-4CC1-9AED-BB47ED07F238</string>
+			<string>A4640CAB-F115-426E-B33C-C4F3EBE08D34</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
-			<string>https://mywealth.neptoonwealth.com/</string>
+			<string>https://viewer.neptoonwealth.com/</string>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>Installs the Neptoon Wealth Investor home screen web app.</string>
+	<string>Installs the Neptoon Viewer home screen web app.</string>
 	<key>PayloadDisplayName</key>
-	<string>Neptoon Wealth Investor</string>
+	<string>Neptoon Viewer</string>
 	<key>PayloadIdentifier</key>
-	<string>com.neptoonwealth.investor</string>
+	<string>com.neptoonwealth.viewer</string>
 	<key>PayloadOrganization</key>
 	<string>Neptoon Wealth</string>
 	<key>PayloadRemovalDisallowed</key>
@@ -940,7 +940,7 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>5F3BEAAF-A9AC-462D-A865-ED654F34856E</string>
+	<string>D8013077-8F8D-45E2-9E83-045FAD6F9954</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
