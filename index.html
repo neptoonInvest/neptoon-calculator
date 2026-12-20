@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081735">
-<title>Neptoon Wealth | MyWealth</title>
+<title>Neptoon Viewer | MyLookup</title>
 <link rel="preconnect" href="https://unpkg.com">
 <style>
 /* =========================================================
@@ -9142,6 +9142,635 @@ html.nt-history-open body{
 }
 
 
+/* =====================================================
+   WELCOME · MARKET PULSE · LIGHT DESIGN
+===================================================== */
+
+#market-pulse {
+  background: #FFFFFF;
+  color: #102744;
+  border: 0;
+  border-radius: 0;
+  padding: 16px 12px;
+  box-shadow: none;
+}
+
+
+/* MARKET HEADER */
+
+#market-pulse .market-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#market-pulse .market-head h2 {
+  color: #102744;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+#market-pulse .market-stamp {
+  color: #64748B;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+  max-width: 120px;
+}
+
+
+/* COLUMN HEADINGS */
+
+#market-pulse .market-column-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 70px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: #64748B;
+  font-size: 10px;
+  border-bottom: 1px solid #DCE4ED;
+}
+
+#market-pulse .market-column-head span:nth-child(2),
+#market-pulse .market-column-head span:nth-child(3) {
+  text-align: right;
+}
+
+
+/* MARKET INDICES · SINGLE COLUMN */
+
+#market-pulse .market-index-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  background: #FFFFFF;
+}
+
+#market-pulse .market-index-grid > * {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 0;
+  margin: 0;
+  color: #102744;
+}
+
+
+/* MARKET DIVIDER */
+
+#market-pulse .market-divider {
+  height: 1px;
+  background: #DCE4ED;
+  margin: 20px 0;
+}
+
+
+/* STOCKS IN FOCUS */
+
+#market-pulse .market-stock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#market-pulse .market-stock-head h3 {
+  color: #102744;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+#market-pulse .market-stock-head .hint {
+  color: #64748B;
+  font-size: 11px;
+}
+
+#market-pulse .market-stock-track {
+  background: transparent;
+  color: #102744;
+}
+
+#market-pulse .market-stock-track > * {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+  color: #102744;
+}
+
+
+/* PAGINATION */
+
+#market-pulse .market-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+#market-pulse .market-page-btn {
+  background: #EDF3F9;
+  color: #102744;
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+}
+
+#market-pulse .market-page-btn:disabled {
+  opacity: 0.35;
+}
+
+#market-pulse .market-page-indicator {
+  color: #64748B;
+  font-size: 11px;
+}
+
+
+/* DISCLAIMER */
+
+#market-pulse .market-foot {
+  color: #64748B;
+  font-size: 10px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+
+/* NUMERICAL ALIGNMENT */
+
+#market-pulse {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================
+   WELCOME · INVESTMENT PREVIEW
+===================================================== */
+
+#page-welcome .welcome-investment-preview {
+  background: #FFFFFF;
+  color: #102744;
+  padding: 16px 12px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#page-welcome .welcome-investment-preview .section-heading {
+  margin-bottom: 16px;
+}
+
+#page-welcome .welcome-investment-preview h2 {
+  color: #102744;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#welcome-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  background: transparent;
+  color: #102744;
+}
+
+#welcome-preview > * {
+  background: #FFFFFF;
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+  color: #102744;
+  padding: 16px;
+}
+
+
+/* =====================================================
+   WELCOME · METHODOLOGY
+===================================================== */
+
+#page-welcome .welcome-methodology {
+  background: #FFFFFF;
+  color: #102744;
+  padding: 20px 12px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* METHODOLOGY HEADER */
+
+.welcome-methodology-head {
+  margin-bottom: 18px;
+}
+
+.welcome-methodology-kicker {
+  color: #4E79BD;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+.welcome-methodology-head h2 {
+  color: #102744;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+
+.welcome-methodology-head p {
+  color: #53657A;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+
+/* METHODOLOGY GRID */
+
+.welcome-methodology-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+
+/* METHODOLOGY CARDS */
+
+.welcome-methodology-card {
+  background: #F4F7FB;
+  color: #102744;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.welcome-methodology-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0;
+}
+
+.welcome-methodology-card-top svg {
+  color: #4E79BD;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  stroke-width: 1.7;
+}
+
+.welcome-methodology-card h3 {
+  color: #102744;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.welcome-methodology-card p {
+  color: #53657A;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.welcome-methodology-note {
+  color: #4E79BD;
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: auto;
+  padding: 4px 0 0;
+}
+
+
+/* REMOVE LEGACY PILLS */
+
+.welcome-methodology-pill {
+  display: none;
+}
+
+
+/* =====================================================
+   WELCOME · SOURCES & METHODOLOGY
+===================================================== */
+
+.welcome-methodology-sources {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #DCE4ED;
+  border-radius: 0;
+  padding: 18px 0 0;
+  margin-top: 20px;
+}
+
+.welcome-methodology-sources-title {
+  color: #4E79BD;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 10px;
+}
+
+
+/* VERTICAL SOURCE LIST */
+
+.welcome-methodology-source-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.welcome-methodology-source {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 4px;
+  text-decoration: none;
+  text-align: left;
+  color: #102744;
+  min-height: 0;
+}
+
+.welcome-methodology-source:hover {
+  background: #F4F7FB;
+  color: #102744;
+  transform: none;
+}
+
+.welcome-methodology-source > svg {
+  color: #4E79BD;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke-width: 1.7;
+}
+
+
+/* SOURCE NAME AND DESCRIPTION */
+
+.welcome-methodology-source-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.welcome-methodology-source strong {
+  color: #102744;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.welcome-methodology-source span {
+  color: #64748B;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.welcome-methodology-source .welcome-methodology-external {
+  position: static;
+  color: #64748B;
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+
+/* DISCLAIMER */
+
+.welcome-methodology-disclaimer {
+  color: #64748B;
+  font-size: 10px;
+  line-height: 1.65;
+  margin: 14px 0 0;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .welcome-methodology-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .welcome-methodology-card {
+    padding: 14px;
+  }
+
+  .welcome-methodology-head h2 {
+    font-size: 18px;
+  }
+
+  #welcome-preview > * {
+    padding: 14px;
+  }
+
+}
+
+
+/* =====================================================
+   WELCOME · NAVIGATION CHOICES
+===================================================== */
+
+#page-welcome .welcome-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background: #FFFFFF;
+  padding: 16px 12px;
+}
+
+
+/* CHOICE CARD */
+
+#page-welcome .welcome-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #EDF3F9;
+  color: #102744;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px;
+  min-height: 0;
+}
+
+#page-welcome .welcome-choice::before,
+#page-welcome .welcome-choice::after {
+  display: none;
+}
+
+
+/* CONTENT */
+
+#page-welcome .welcome-choice-content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  padding: 0;
+  margin: 0;
+}
+
+
+/* ICON */
+
+#page-welcome .welcome-choice-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #DCE8F5;
+  color: #102744;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#page-welcome .welcome-choice-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.7;
+}
+
+
+/* TEXT */
+
+#page-welcome .welcome-choice-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#page-welcome .welcome-choice-info h2 {
+  color: #102744;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+
+#page-welcome .welcome-choice-info p {
+  color: #53657A;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* PRIMARY ACTION */
+
+#page-welcome .welcome-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  margin: auto 0 0;
+  background: #102744;
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#page-welcome .welcome-choice-btn svg {
+  width: 18px;
+  height: 18px;
+  color: #FFFFFF;
+}
+
+#page-welcome .welcome-choice-btn:hover {
+  background: #4E79BD;
+  color: #FFFFFF;
+  transform: none;
+}
+
+
+/* REMOVE LEGACY DECORATION */
+
+#page-welcome .welcome-choice-pill {
+  display: none;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  #page-welcome .welcome-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #page-welcome .welcome-choice {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  #page-welcome .welcome-choice-info h2 {
+    font-size: 17px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -9177,7 +9806,7 @@ html.nt-history-open body{
 <header class="masthead shell">
 
   <div class="brand">
-    NEPTOON <span>WEALTH</span>
+    NEPTOON <span>VIEWER</span>
   </div>
 
 
@@ -9241,26 +9870,16 @@ html.nt-history-open body{
     data-lang-aria-label="marketOverview"
   >
 
+    <!-- Market header -->
+
     <div class="market-head">
 
-      <div>
-
-        <div
-          class="kicker"
-          id="market-kicker"
-          data-lang="marketOverview"
-        >
-          MARKET OVERVIEW
-        </div>
-
-        <h2
-          id="market-title"
-          data-lang="marketsToday"
-        >
-          Markets Today
-        </h2>
-
-      </div>
+      <h2
+        id="market-title"
+        data-lang="marketsToday"
+      >
+        Markets Today
+      </h2>
 
       <div
         class="market-stamp"
@@ -9272,10 +9891,26 @@ html.nt-history-open body{
     </div>
 
 
-    <!-- Four market indices -->
+    <!-- Market indices · vertical list -->
+
+    <div class="market-column-head">
+
+      <span data-lang="marketInstrument">
+        Market
+      </span>
+
+      <span data-lang="marketPrice">
+        Price
+      </span>
+
+      <span data-lang="marketChange">
+        Change
+      </span>
+
+    </div>
 
     <div
-      class="market-index-grid"
+      class="market-index-grid market-index-list"
       id="market-index-grid"
     ></div>
 
@@ -9283,7 +9918,7 @@ html.nt-history-open body{
     <div class="market-divider"></div>
 
 
-    <!-- Stocks carousel -->
+    <!-- Stocks in focus -->
 
     <div class="market-stock-head">
 
@@ -9344,6 +9979,8 @@ html.nt-history-open body{
     </div>
 
 
+    <!-- Market data disclaimer -->
+
     <div
       class="market-foot"
       id="market-foot"
@@ -9355,34 +9992,34 @@ html.nt-history-open body{
   </section>
 
 
-  <!-- =================================================
-       WELCOME · INVESTMENT PREVIEW
-  ================================================== -->
+<!-- =================================================
+     WELCOME · INVESTMENT PREVIEW
+================================================== -->
 
-  <div class="section">
+<section
+  class="section welcome-investment-preview"
+  id="welcome-investment-preview"
+>
 
-    <div class="section-heading">
+  <div class="section-heading">
 
-      <h2 data-lang="welcomePreview">
-        What could your investment become?
-      </h2>
-
-    </div>
-
-    <div
-      class="preview"
-      id="welcome-preview"
-    ></div>
+    <h2 data-lang="welcomePreview">
+      What could your investment become?
+    </h2>
 
   </div>
 
-  <!-- =================================================
-       WELCOME · DOCUMENTATION
-  ================================================== -->
+  <div
+    class="preview"
+    id="welcome-preview"
+  ></div>
 
-<!-- =========================================
+</section>
+
+
+<!-- =================================================
      WELCOME · CAPITAL MARKET METHODOLOGY
-========================================= -->
+================================================== -->
 
 <section
   class="section welcome-methodology"
@@ -9410,11 +10047,11 @@ html.nt-history-open body{
   </div>
 
 
-  <!-- TWO QUESTIONS -->
+  <!-- METHODOLOGY CARDS -->
 
   <div class="welcome-methodology-grid">
 
-    <!-- RETURN -->
+    <!-- EXPECTED RETURN -->
 
     <article class="welcome-methodology-card">
 
@@ -9422,18 +10059,11 @@ html.nt-history-open body{
 
         <i data-lucide="trending-up"></i>
 
-        <span
-          class="welcome-methodology-pill"
-          data-lang="welcomeMethodReturnPill"
-        >
-          RETURN
-        </span>
+        <h3 data-lang="welcomeMethodReturnTitle">
+          Expected returns
+        </h3>
 
       </div>
-
-      <h3 data-lang="welcomeMethodReturnTitle">
-        Where do expected returns come from?
-      </h3>
 
       <p data-lang="welcomeMethodReturnText">
         Expected returns are based on forward-looking
@@ -9452,7 +10082,7 @@ html.nt-history-open body{
     </article>
 
 
-    <!-- RISK -->
+    <!-- INVESTMENT RISK -->
 
     <article class="welcome-methodology-card">
 
@@ -9460,18 +10090,11 @@ html.nt-history-open body{
 
         <i data-lucide="activity"></i>
 
-        <span
-          class="welcome-methodology-pill"
-          data-lang="welcomeMethodRiskPill"
-        >
-          RISK
-        </span>
+        <h3 data-lang="welcomeMethodRiskTitle">
+          Investment risk
+        </h3>
 
       </div>
-
-      <h3 data-lang="welcomeMethodRiskTitle">
-        Where does investment risk come from?
-      </h3>
 
       <p data-lang="welcomeMethodRiskText">
         Investment risk reflects uncertainty in future
@@ -9492,7 +10115,9 @@ html.nt-history-open body{
   </div>
 
 
-  <!-- SOURCES -->
+  <!-- =================================================
+       SOURCES & METHODOLOGY
+  ================================================== -->
 
   <div class="welcome-methodology-sources">
 
@@ -9504,6 +10129,7 @@ html.nt-history-open body{
     </div>
 
     <div class="welcome-methodology-source-grid">
+
 
       <!-- BLACKROCK -->
 
@@ -9517,11 +10143,15 @@ html.nt-history-open body{
 
         <i data-lucide="chart-no-axes-combined"></i>
 
-        <strong>BlackRock</strong>
+        <div class="welcome-methodology-source-body">
 
-        <span data-lang="welcomeMethodBlackrock">
-          Capital Market Assumptions
-        </span>
+          <strong>BlackRock</strong>
+
+          <span data-lang="welcomeMethodBlackrock">
+            Capital Market Assumptions
+          </span>
+
+        </div>
 
         <i
           data-lucide="external-link"
@@ -9543,13 +10173,17 @@ html.nt-history-open body{
 
         <i data-lucide="landmark"></i>
 
-        <strong data-lang="welcomeMethodCouncilName">
-          Rådet
-        </strong>
+        <div class="welcome-methodology-source-body">
 
-        <span data-lang="welcomeMethodCouncil">
-          Afkastforventninger
-        </span>
+          <strong data-lang="welcomeMethodCouncilName">
+            Rådet
+          </strong>
+
+          <span data-lang="welcomeMethodCouncil">
+            Afkastforventninger
+          </span>
+
+        </div>
 
         <i
           data-lucide="external-link"
@@ -9571,11 +10205,15 @@ html.nt-history-open body{
 
         <i data-lucide="waves"></i>
 
-        <strong>Neptoon Wealth</strong>
+        <div class="welcome-methodology-source-body">
 
-        <span data-lang="welcomeMethodNeptoon">
-          Model & Methodology
-        </span>
+          <strong>Neptoon Wealth</strong>
+
+          <span data-lang="welcomeMethodNeptoon">
+            Model & Methodology
+          </span>
+
+        </div>
 
         <i
           data-lucide="external-link"
@@ -9585,6 +10223,9 @@ html.nt-history-open body{
       </a>
 
     </div>
+
+
+    <!-- DISCLAIMER -->
 
     <p
       class="welcome-methodology-disclaimer"
@@ -9601,113 +10242,96 @@ html.nt-history-open body{
 
 
 
-
-
-
-  <!-- =================================================
-       WELCOME · NAVIGATION CHOICES
-  ================================================== -->
-
-
+<!-- =================================================
+     WELCOME · NAVIGATION CHOICES
+================================================== -->
 
 <div class="section welcome-grid">
 
-  <!-- ASSETS -->
+  <!-- ==========================================
+       WELCOME · ASSETS
+  =========================================== -->
 
+  <article class="welcome-choice">
 
-<!-- ==========================================
-     WELCOME · ASSETS
-========================================== -->
+    <div class="welcome-choice-content">
 
-<article class="welcome-choice">
-<span class="welcome-choice-pill" aria-hidden="true">
-  <i data-lucide="search"></i>
-</span>
+      <div class="welcome-choice-icon" aria-hidden="true">
+        <i data-lucide="search"></i>
+      </div>
 
-  <div class="welcome-choice-content">
+      <div class="welcome-choice-info">
 
-    <div class="welcome-choice-icon">
-      <i data-lucide="search"></i>
-    </div>
+        <h2 data-lang="assets">
+          Assets
+        </h2>
 
-    <div class="welcome-choice-info">
+        <p data-lang="welcomeAssetsText">
+          Choose up to five stocks, ETFs or funds you are curious about.
+        </p>
 
-      <h2 data-lang="assets">
-        Assets
-      </h2>
-
-      <p data-lang="welcomeAssetsText">
-        Choose up to five stocks, ETFs or funds you are curious about.
-      </p>
+      </div>
 
     </div>
 
-  </div>
+    <button
+      type="button"
+      class="btn welcome-choice-btn"
+      data-go="assets"
+    >
+      <span data-lang="viewAssets">
+        View Assets
+      </span>
 
-  <button
-    type="button"
-    class="btn welcome-choice-btn"
-    data-go="assets"
-  >
-    <span data-lang="viewAssets">
-      View Assets
-    </span>
+      <i data-lucide="arrow-right"></i>
+    </button>
 
-    <i data-lucide="arrow-right"></i>
-  </button>
-
-</article>
+  </article>
 
 
-<!-- ==========================================
-     WELCOME · WEALTH PLANS
-========================================== -->
+  <!-- ==========================================
+       WELCOME · WEALTH PLANS
+  =========================================== -->
 
-<article class="welcome-choice">
-<span class="welcome-choice-pill" aria-hidden="true">
-  <i data-lucide="layers-3"></i>
-</span>
+  <article class="welcome-choice">
 
-  <div class="welcome-choice-content">
+    <div class="welcome-choice-content">
 
-    <div class="welcome-choice-icon">
-      <i data-lucide="layers"></i>
-    </div>
+      <div class="welcome-choice-icon" aria-hidden="true">
+        <i data-lucide="layers"></i>
+      </div>
 
-    <div class="welcome-choice-info">
+      <div class="welcome-choice-info">
 
-      <h2 data-lang="portfolios">
-        Wealth Plans
-      </h2>
+        <h2 data-lang="portfolios">
+          Wealth Plans
+        </h2>
 
-      <p data-lang="welcomePlansText">
-        Find ready-made Wealth Plans by your risk preference.
-      </p>
+        <p data-lang="welcomePlansText">
+          Find ready-made Wealth Plans by your risk preference.
+        </p>
+
+      </div>
 
     </div>
 
-  </div>
+    <button
+      type="button"
+      class="btn welcome-choice-btn"
+      data-go="portfolios"
+    >
+      <span data-lang="viewPlans">
+        View Wealth Plans
+      </span>
 
-  <button
-    type="button"
-    class="btn welcome-choice-btn"
-    data-go="portfolios"
-  >
-    <span data-lang="viewPlans">
-      View Wealth Plans
-    </span>
+      <i data-lucide="arrow-right"></i>
+    </button>
 
-    <i data-lucide="arrow-right"></i>
-  </button>
-
-</article> 
+  </article>
 
 </div>
 
 </section>
-
-
-
 
 
   <!-- =====================================================
@@ -12767,6 +13391,8 @@ wealthPlan: "Wealth Plan",
   viewAssets: "View Assets",
 
   portfolios: "Portfolios",
+welcomeMethodReturnTitle: "Expected returns",
+welcomeMethodRiskTitle: "Investment risk",
 
   welcomePlansText:
     "Find ready-made Wealth Plans by your risk preference.",
@@ -12843,6 +13469,9 @@ mwEmailPlaceholder : "Your email address",
 
   welcomeMethodCouncil:
     "Expected Returns",
+marketInstrument: "Market",
+marketPrice: "Price",
+marketChange: "Change",
 
   welcomeMethodNeptoon:
     "Model & Methodology",
@@ -12891,6 +13520,8 @@ terTagline:
     assets: "Værdipapirer",
     welcomeAssetsText:
       "Vælg op til fem aktier, ETF'er eller fonde, du er nysgerrig på.",
+welcomeMethodReturnTitle: "Forventet afkast",
+welcomeMethodRiskTitle: "Investeringsrisiko",
     viewAssets: "Se værdipapirer",
 
     portfolios: "Porteføljer",
@@ -13028,6 +13659,9 @@ wealthPlan: "Investeringsplan",
     totalReturn: "Samlet afkast",
     annualReturn: "Årligt afkast",
 mwEmailPlaceholder : "Din e-mailadresse",
+marketInstrument: "Marked",
+marketPrice: "Kurs",
+marketChange: "Ændring",
 
     assetsHistoryNote:
       "Historisk totalafkastindeks inklusive geninvesterede udlodninger, hvor dette indgår i datagrundlaget. Historiske data kan omfatte perioder, hvor benchmarkdata er anvendt som erstatning.",
