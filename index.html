@@ -9764,16 +9764,709 @@ html.nt-history-open body{
 }
 
 
+/* =====================================================
+   WELCOME · MARKET PULSE
+===================================================== */
+
+#market-pulse {
+  --market-price-width: 90px;
+  --market-change-width: 60px;
+  --market-session-width: 12px;
+  --market-column-gap: 6px;
+
+  background: #FFFFFF;
+  color: #102744;
+  border: 0;
+  border-radius: 0;
+  padding: 16px 12px;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
 
 
+/* =====================================================
+   MARKET HEADER
+===================================================== */
+
+#market-pulse .market-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#market-pulse .market-head h2 {
+  color: #102744;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+#market-pulse .market-stamp {
+  color: #64748B;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+  max-width: 120px;
+}
 
 
+/* =====================================================
+   COLUMN HEADINGS
+===================================================== */
+
+#market-pulse .market-column-head {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    var(--market-price-width)
+    var(--market-change-width)
+    var(--market-session-width);
+
+  align-items: center;
+  gap: var(--market-column-gap);
+  padding: 8px 0;
+  color: #64748B;
+  font-size: 10px;
+  font-weight: 400;
+  border-bottom: 1px solid #DCE4ED;
+}
+
+#market-pulse .market-column-head span:nth-child(2),
+#market-pulse .market-column-head span:nth-child(3) {
+  text-align: right;
+}
 
 
+/* =====================================================
+   MARKET LISTS
+===================================================== */
+
+#market-pulse .market-index-grid,
+#market-pulse .market-stock-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  background: transparent;
+  color: #102744;
+}
 
 
+/* =====================================================
+   SHARED MARKET ROWS
+===================================================== */
+
+#market-pulse .market-index-card,
+#market-pulse .market-stock-card {
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    var(--market-price-width)
+    var(--market-change-width)
+    var(--market-session-width);
+
+  align-items: center;
+  gap: var(--market-column-gap);
+
+  min-height: 32px;
+  padding: 8px 0 !important;
+  margin: 0;
+
+  background: transparent !important;
+  color: #102744;
+
+  border: 0;
+  border-bottom: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+}
 
 
+/* FLATTEN EXISTING WRAPPERS */
+
+#market-pulse .market-index-top,
+#market-pulse .market-quote,
+#market-pulse .market-stock-quote {
+  display: contents !important;
+}
+
+
+/* REMOVE REDUNDANT ELEMENTS */
+
+#market-pulse .market-index-top > svg,
+#market-pulse .market-symbol {
+  display: none !important;
+}
+
+
+/* =====================================================
+   COLUMN 1 · INSTRUMENT NAME
+===================================================== */
+
+#market-pulse .market-name {
+  grid-column: 1;
+  grid-row: 1;
+
+  color: #102744 !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  margin: 0;
+  min-width: 0;
+}
+
+
+/* =====================================================
+   COLUMN 2 · PRICE
+===================================================== */
+
+#market-pulse .market-price {
+  grid-column: 2;
+  grid-row: 1;
+
+  display: flex !important;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px;
+
+  color: #102744 !important;
+  white-space: nowrap;
+  margin: 0;
+}
+
+#market-pulse .market-price-value {
+  color: #102744 !important;
+}
+
+#market-pulse .market-price-ccy {
+  color: #64748B !important;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+
+/* =====================================================
+   COLUMN 3 · DAILY CHANGE
+===================================================== */
+
+#market-pulse .market-change {
+  grid-column: 3;
+  grid-row: 1;
+
+  position: relative;
+  display: block !important;
+  text-align: right;
+  white-space: nowrap;
+
+  color: #64748B !important;
+  margin: 0;
+  padding: 0;
+}
+
+#market-pulse .market-change.up {
+  color: #087B50 !important;
+}
+
+#market-pulse .market-change.down {
+  color: #B42335 !important;
+}
+
+
+/* =====================================================
+   SHARED NUMERICAL TYPOGRAPHY
+===================================================== */
+
+#market-pulse .market-price,
+#market-pulse .market-price-value,
+#market-pulse .market-change {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================
+   COLUMN 4 · MARKET SESSION
+===================================================== */
+
+#market-pulse .market-session-icon {
+  grid-column: 4;
+  grid-row: 1;
+
+  width: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+#market-pulse .market-index-card
+.market-change .market-closed-moon,
+
+#market-pulse .market-index-card
+.market-change .market-open-sun {
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+#market-pulse .market-closed-moon {
+  color: #B58A30 !important;
+}
+
+
+/* =====================================================
+   MARKET DIVIDER
+===================================================== */
+
+#market-pulse .market-divider {
+  height: 1px;
+  background: #DCE4ED;
+  margin: 20px 0;
+}
+
+
+/* =====================================================
+   STOCKS IN FOCUS
+===================================================== */
+
+#market-pulse .market-stock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#market-pulse .market-stock-head h3 {
+  color: #102744;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+#market-pulse .market-stock-head .hint {
+  color: #64748B;
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   PAGINATION
+===================================================== */
+
+#market-pulse .market-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+#market-pulse .market-page-btn {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  background: #EDF3F9;
+  color: #102744;
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#market-pulse .market-page-btn:disabled {
+  opacity: 0.35;
+}
+
+#market-pulse .market-page-indicator {
+  color: #64748B;
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   MARKET DISCLAIMER
+===================================================== */
+
+#market-pulse .market-foot {
+  color: #64748B;
+  font-size: 10px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+
+/* =====================================================
+   WELCOME · INVESTMENT PREVIEW
+===================================================== */
+
+#page-welcome .welcome-investment-preview {
+  background: #FFFFFF;
+  color: #102744;
+  padding: 16px 12px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#page-welcome .welcome-investment-preview .section-heading {
+  margin-bottom: 16px;
+}
+
+#page-welcome .welcome-investment-preview h2 {
+  color: #102744;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#welcome-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  background: transparent;
+}
+
+
+/* =====================================================
+   INVESTMENT CARD
+===================================================== */
+
+#welcome-preview .welcome-investment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  background: #FFFFFF;
+  color: #102744;
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 14px;
+  min-height: 0;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================
+   INSTRUMENT HEADER
+===================================================== */
+
+#welcome-preview .welcome-investment-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+#welcome-preview .welcome-investment-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+#welcome-preview .welcome-investment-name {
+  color: #102744;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+
+#welcome-preview .welcome-investment-sub {
+  color: #64748B;
+  font-size: 10px;
+  font-weight: 400;
+  margin: 0;
+}
+
+
+/* =====================================================
+   LIVE PRICE & RETURN
+===================================================== */
+
+#welcome-preview .welcome-live-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+#welcome-preview .welcome-live-price,
+#welcome-preview .welcome-live-change {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+#welcome-preview .welcome-live-price {
+  color: #102744;
+}
+
+#welcome-preview .welcome-live-change {
+  color: #64748B;
+}
+
+#welcome-preview .welcome-live-change.positive {
+  color: #087B50;
+}
+
+#welcome-preview .welcome-live-change.negative {
+  color: #B42335;
+}
+
+
+/* =====================================================
+   EXPECTED WEALTH
+===================================================== */
+
+#welcome-preview .welcome-investment-kicker {
+  background: #EDF3F9;
+  color: #4E79BD;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+
+  padding: 12px 12px 4px;
+  margin: 0;
+}
+
+#welcome-preview .welcome-investment-value {
+  background: #EDF3F9;
+  color: #102744;
+
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  padding: 0 12px 12px;
+  margin: 0 0 16px;
+}
+
+
+/* =====================================================
+   OUTCOME INTERVAL
+===================================================== */
+
+#welcome-preview .welcome-range-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #64748B;
+  font-size: 11px;
+  font-weight: 400;
+
+  margin: 0 0 8px;
+}
+
+#welcome-preview .welcome-range-head span {
+  color: #64748B;
+}
+
+#welcome-preview .welcome-range-track {
+  position: relative;
+  height: 6px;
+
+  background: #DCE4ED;
+  border: 0;
+  border-radius: 0;
+
+  overflow: hidden;
+  margin: 0 0 12px;
+}
+
+#welcome-preview .welcome-range-fill {
+  height: 100%;
+  background: #4E79BD;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* =====================================================
+   MINIMUM · MEDIAN · MAXIMUM
+===================================================== */
+
+#welcome-preview .welcome-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+#welcome-preview .welcome-statistics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+#welcome-preview .welcome-statistics > div:nth-child(1) {
+  text-align: left;
+  align-items: flex-start;
+}
+
+#welcome-preview .welcome-statistics > div:nth-child(2) {
+  text-align: center;
+  align-items: center;
+}
+
+#welcome-preview .welcome-statistics > div:nth-child(3) {
+  text-align: right;
+  align-items: flex-end;
+}
+
+#welcome-preview .welcome-statistics span {
+  color: #64748B;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+#welcome-preview .welcome-statistics strong {
+  color: #102744;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* WELCOME · METHODOLOGY ICON COLOUR */
+
+#page-welcome .welcome-methodology-card-top svg,
+#page-welcome .welcome-methodology-source > svg {
+  color: #4E79BD !important;
+  stroke: #4E79BD !important;
+}
+
+/* Keep external link icons discreet */
+
+#page-welcome .welcome-methodology-source
+.welcome-methodology-external {
+  color: #64748B !important;
+  stroke: #64748B !important;
+}
+
+
+/* =====================================================
+   WELCOME · NAVIGATION CARD IDENTITY
+===================================================== */
+
+#page-welcome .welcome-choice:nth-child(1) {
+  --choice-accent: #4E79BD;
+  --choice-background: #E7EFF9;
+  --choice-text: #102744;
+}
+
+#page-welcome .welcome-choice:nth-child(2) {
+  --choice-accent: #34786F;
+  --choice-background: #E5EFED;
+  --choice-text: #173F3B;
+}
+
+
+/* CARD */
+
+#page-welcome .welcome-choice {
+  background: var(--choice-background) !important;
+  border: 0;
+  border-radius: 0;
+  padding: 18px;
+  gap: 20px;
+}
+
+
+/* CONTENT */
+
+#page-welcome .welcome-choice-content {
+  align-items: center;
+  gap: 16px;
+}
+
+#page-welcome .welcome-choice-info h2 {
+  color: var(--choice-text) !important;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+
+/* RESTORE PROMINENT ICON */
+
+#page-welcome .welcome-choice-icon {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  background: transparent !important;
+  color: var(--choice-accent) !important;
+
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+}
+
+#page-welcome .welcome-choice-icon svg {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  width: 34px;
+  height: 34px;
+
+  color: var(--choice-accent) !important;
+  stroke: var(--choice-accent) !important;
+  stroke-width: 1.6;
+}
+
+
+/* ACTION BUTTON */
+
+#page-welcome .welcome-choice-btn {
+  background: var(--choice-accent) !important;
+  color: #FFFFFF !important;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#page-welcome .welcome-choice-btn span {
+  color: #FFFFFF !important;
+}
+
+#page-welcome .welcome-choice-btn svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+#page-welcome .welcome-choice-btn:hover {
+  filter: brightness(0.94);
+}
 
 
 
