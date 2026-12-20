@@ -13935,6 +13935,141 @@ button.nt-frontdoor-feature:hover{
   color:#4E79BD;
 }
 
+/* =====================================================
+   VIEWER · GLOBAL HORIZONTAL SCROLL LOCK
+===================================================== */
+
+html,
+body{
+  width:100% !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+  overscroll-behavior-x:none !important;
+}
+
+#nt-frontdoor,
+.nt-frontdoor-panel,
+.nt-frontdoor-content{
+  max-width:100% !important;
+  overflow-x:hidden !important;
+  box-sizing:border-box !important;
+}
+
+/* =====================================================
+   MYWEALTH · HISTORICAL PERFORMANCE COMPARISON
+===================================================== */
+
+.mywealth-history-nav-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) .65fr 1fr;
+  align-items:center;
+  gap:0;
+
+  width:100%;
+  padding:12px;
+  box-sizing:border-box;
+
+  background:#FFFFFF;
+  border:1px solid #DCE4ED;
+}
+
+
+/* COLUMN HEADINGS */
+
+.mywealth-history-metric-head{
+  padding:4px 0 10px;
+
+  color:#64748B;
+  font-size:9px;
+  font-weight:500;
+  text-align:right;
+  text-transform:uppercase;
+}
+
+
+/* INVESTMENT LABELS */
+
+.mywealth-history-metric-label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+
+  min-width:0;
+  padding:12px 0;
+
+  color:#102744;
+  font-size:11px;
+  font-weight:500;
+
+  border-top:1px solid #E8EEF5;
+}
+
+
+/* COLOUR MARKERS */
+
+.mywealth-history-marker{
+  display:block;
+  width:7px;
+  height:7px;
+  flex-shrink:0;
+}
+
+.mywealth-history-marker.investment{
+  background:#4E79BD;
+}
+
+.mywealth-history-marker.benchmark{
+  background:#94A3B8;
+}
+
+
+/* PERFORMANCE VALUES */
+
+.mywealth-history-nav-grid > strong{
+  display:block;
+  padding:12px 0;
+
+  color:#102744;
+  font-size:15px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+  white-space:nowrap;
+
+  border-top:1px solid #E8EEF5;
+}
+
+
+/* RELATIVE PERFORMANCE */
+
+.mywealth-history-relative-card{
+  grid-column:1 / -1;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  margin-top:8px;
+  padding:12px;
+
+  background:#D6E4F3;
+}
+
+.mywealth-history-relative-card span{
+  color:#405875;
+  font-size:10px;
+  font-weight:500;
+  text-transform:uppercase;
+}
+
+#mywealth-history-relative{
+  color:#4E79BD;
+  font-size:21px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+
+
 </style>
 
 
@@ -15419,54 +15554,73 @@ button.nt-frontdoor-feature:hover{
 
     </div>
 
+<!-- LIVE PERFORMANCE METRICS -->
 
-    <!-- LIVE PERFORMANCE METRICS -->
+<div class="mywealth-history-nav-grid">
 
-    <div class="mywealth-history-nav-grid">
+  <!-- COLUMN HEADINGS -->
 
-      <div class="mywealth-history-nav-card">
-        <span data-lang="mwNavA">NAV · A</span>
-        <strong id="mywealth-history-investment-nav">
-          100
-        </strong>
-      </div>
+  <div class="mywealth-history-metric-head"></div>
 
-      <div class="mywealth-history-nav-card">
-        <span data-lang="mwNavB">NAV · B</span>
-        <strong id="mywealth-history-benchmark-nav">
-          100
-        </strong>
-      </div>
+  <div class="mywealth-history-metric-head">
+    NAV
+  </div>
 
-      <div class="mywealth-history-nav-card">
-        <span data-lang="mwAccumReturnA">
-          ACC. RET · A
-        </span>
-        <strong id="mywealth-history-return-a">
-          0%
-        </strong>
-      </div>
+  <div class="mywealth-history-metric-head"
+       data-lang="mwAccumReturn">
+    ACC. RETURN
+  </div>
 
-      <div class="mywealth-history-nav-card">
-        <span data-lang="mwAccumReturnB">
-          ACC. RET · B
-        </span>
-        <strong id="mywealth-history-return-b">
-          0%
-        </strong>
-      </div>
 
-      <div class="mywealth-history-nav-card">
-        <span data-lang="mwRelative">
-          RELATIVE
-        </span>
-        <strong id="mywealth-history-relative">
-          0 pp
-        </strong>
-      </div>
+  <!-- SELECTED INVESTMENT -->
 
-    </div>
+  <div class="mywealth-history-metric-label">
+    <i class="mywealth-history-marker investment"></i>
+    <span data-lang="mwSelectedInvestment">
+      Selected investment
+    </span>
+  </div>
 
+  <strong id="mywealth-history-investment-nav">
+    100
+  </strong>
+
+  <strong id="mywealth-history-return-a">
+    0%
+  </strong>
+
+
+  <!-- BENCHMARK -->
+
+  <div class="mywealth-history-metric-label">
+    <i class="mywealth-history-marker benchmark"></i>
+    <span>Benchmark</span>
+  </div>
+
+  <strong id="mywealth-history-benchmark-nav">
+    100
+  </strong>
+
+  <strong id="mywealth-history-return-b">
+    0%
+  </strong>
+
+
+  <!-- RELATIVE PERFORMANCE -->
+
+  <div class="mywealth-history-relative-card">
+
+    <span data-lang="mwRelative">
+      RELATIVE RETURN
+    </span>
+
+    <strong id="mywealth-history-relative">
+      0%
+    </strong>
+
+  </div>
+
+</div>
 
     <!-- HISTORICAL CANVAS -->
 
@@ -17602,7 +17756,7 @@ const TXT = {
     mwChartTitle: "Expected wealth",
     mwChartCaption: "10-year projection",
 
-    mwMarketRace: "THE MARKET RACE",
+    mwMarketRace: "MARKET AND PORTFOLIO",
     mwSelectInvestment: "Select an investment",
     mwHistoryDescription:
       "Historical accumulated NAV · Common start at 100",
@@ -17702,6 +17856,8 @@ wealthPlan: "Wealth Plan",
   portfolios: "Portfolios",
 welcomeMethodReturnTitle: "Expected returns",
 welcomeMethodRiskTitle: "Investment risk",
+mwSelectedInvestment: "Selected investment",
+mwAccumReturn: "Acc. return",
 
   welcomePlansText:
     "Find ready-made Wealth Plans by your risk preference.",
@@ -17830,6 +17986,9 @@ footnoteInstall: "Installér app",
   footerDisclaimers:
     "Ansvarsfraskrivelse",
 
+mwSelectedInvestment: "Selected investment",
+mwAccumReturn: "Acc. return",
+
   footerMethodology:
     "Investeringsmetode",
 
@@ -17903,7 +18062,7 @@ welcomeMethodRiskTitle: "Investeringsrisiko",
     mwChartTitle: "Forventet formue",
     mwChartCaption: "10-årig fremskrivning",
 
-    mwMarketRace: "MARKEDSKAPLØBET",
+    mwMarketRace: "HISTORIK OG RESULTATER",
     mwSelectInvestment: "Vælg en investering",
     mwHistoryDescription:
       "Historisk akkumuleret NAV · Fælles start ved 100",
