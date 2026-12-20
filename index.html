@@ -10468,9 +10468,460 @@ html.nt-history-open body{
   filter: brightness(0.94);
 }
 
+/* =====================================================
+   GLOBAL · HERO · EDITORIAL DESIGN
+===================================================== */
+
+[data-hero] .hero.hero-compact {
+  display: grid !important;
+
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  grid-template-areas:
+    "kicker install"
+    "title title"
+    "description description"
+    "accent currency";
+
+  align-items: center;
+  gap: 10px 12px;
+
+  background: #FFFFFF !important;
+  color: #102744 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 16px !important;
+  margin: 0 0 12px;
+
+  height: auto !important;
+  min-height: 0 !important;
+}
 
 
+/* =====================================================
+   FLATTEN EXISTING CONTAINERS
+===================================================== */
 
+[data-hero] .hero-content,
+[data-hero] .hero-right {
+  display: contents !important;
+}
+
+
+/* =====================================================
+   KICKER
+===================================================== */
+
+[data-hero] .hero .kicker {
+  grid-area: kicker;
+
+  color: #4E79BD !important;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  margin: 0;
+}
+
+
+/* =====================================================
+   HEADLINE
+===================================================== */
+
+[data-hero] .hero h1 {
+  grid-area: title;
+
+  color: #102744 !important;
+
+  font-size: 24px !important;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+
+  width: 100%;
+  max-width: none !important;
+
+  margin: 0 !important;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+[data-hero] .hero p {
+  grid-area: description;
+
+  color: #53657A !important;
+
+  font-size: 13px !important;
+  font-weight: 400;
+  line-height: 1.5;
+
+  width: 100%;
+  max-width: none !important;
+
+  margin: 0 !important;
+}
+
+
+/* =====================================================
+   INSTALL APP
+===================================================== */
+
+[data-hero] .hero-install {
+  grid-area: install;
+
+  position: static !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+
+  background: transparent !important;
+  color: #4E79BD !important;
+
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+
+  padding: 4px 0;
+  margin: 0;
+
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-hero] .hero-install span {
+  color: #4E79BD !important;
+}
+
+[data-hero] .hero-install svg {
+  width: 15px;
+  height: 15px;
+
+  color: #4E79BD !important;
+  stroke: #4E79BD !important;
+}
+
+
+/* =====================================================
+   CURRENCY
+===================================================== */
+
+[data-hero] .hero-currency {
+  grid-area: currency;
+
+  position: static !important;
+  justify-self: end;
+
+  background: #EDF3F9 !important;
+  color: #102744 !important;
+
+  border: 0;
+  border-radius: 0;
+
+  min-width: 48px;
+  padding: 6px 12px;
+  margin: 0;
+
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+/* =====================================================
+   REMOVE LEGACY DECORATION
+===================================================== */
+
+[data-hero] .hero-icon {
+  display: none !important;
+}
+
+[data-hero] .hero::after {
+  display: none !important;
+}
+
+
+/* =====================================================
+   NEPTOON BLUE ACCENT
+===================================================== */
+
+[data-hero] .hero::before {
+  content: "";
+  grid-area: accent;
+
+  position: static !important;
+
+  display: block !important;
+  width: 36px;
+  height: 4px;
+
+  background: #4E79BD;
+  opacity: 1;
+}
+
+/* =====================================================
+   MARKET HISTORY · LIGHT DESIGN
+===================================================== */
+
+#nt-history-modal .nt-history-shell {
+  background: #FFFFFF !important;
+  color: #102744 !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+
+
+/* =====================================================
+   HEADER · RETAIN NAVY
+===================================================== */
+
+#nt-history-modal .nt-history-header {
+  background: #102744 !important;
+  color: #FFFFFF !important;
+  border-bottom: 0;
+  border-radius: 0;
+}
+
+#nt-history-modal .nt-history-header > span,
+#nt-history-type {
+  color: #FFFFFF !important;
+}
+
+#nt-history-modal .nt-history-header b {
+  color: #75B9E6 !important;
+}
+
+#nt-history-close {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border-radius: 0;
+  border-left: 1px solid rgba(255,255,255,0.15);
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+#nt-history-modal .nt-history-body {
+  background: #FFFFFF !important;
+  color: #102744 !important;
+  padding: 16px;
+}
+
+
+/* =====================================================
+   INSTRUMENT IDENTITY
+===================================================== */
+
+#nt-history-modal .nt-history-identity {
+  background: transparent !important;
+  border: 0;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+#nt-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background: #EDF3F9 !important;
+  color: #4E79BD !important;
+
+  border: 0 !important;
+  border-radius: 0;
+}
+
+#nt-history-icon svg {
+  width: 25px;
+  height: 25px;
+
+  color: #4E79BD !important;
+  stroke: #4E79BD !important;
+  stroke-width: 1.7;
+}
+
+#nt-history-name {
+  color: #102744 !important;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+#nt-history-meta {
+  color: #64748B !important;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+
+/* =====================================================
+   LATEST PRICE · COMPACT
+===================================================== */
+
+#nt-history-modal .nt-history-quote {
+  background: transparent !important;
+  border: 0;
+}
+
+#nt-history-price {
+  color: #102744 !important;
+
+  font-size: 23px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+#nt-history-price-label {
+  color: #64748B !important;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+
+/* =====================================================
+   HORIZON SELECTOR · COMPACT
+===================================================== */
+
+#nt-history-modal .nt-history-horizons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+
+  background: #F4F7FB !important;
+  border: 1px solid #DCE4ED;
+  border-radius: 0;
+
+  margin-bottom: 16px;
+}
+
+#nt-history-modal .nt-history-horizons button {
+  background: transparent !important;
+  color: #102744 !important;
+
+  border: 0;
+  border-right: 1px solid #DCE4ED;
+  border-radius: 0;
+  box-shadow: none;
+
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 8px !important;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+#nt-history-modal .nt-history-horizons button:last-child {
+  border-right: 0;
+}
+
+#nt-history-modal .nt-history-horizons button.active {
+  background: #4E79BD !important;
+  color: #FFFFFF !important;
+}
+
+
+/* =====================================================
+   CHART
+===================================================== */
+
+#nt-history-modal .nt-history-chart-wrap {
+  background: #FFFFFF !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#nt-history-chart {
+  background: #FFFFFF !important;
+}
+
+
+/* =====================================================
+   CHART TOOLTIP
+===================================================== */
+
+#nt-history-tooltip {
+  background: #102744 !important;
+  color: #FFFFFF !important;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+
+  padding: 7px 10px;
+}
+
+
+/* =====================================================
+   CHART DISCLAIMER
+===================================================== */
+
+#nt-history-modal .nt-history-note {
+  background: transparent !important;
+  color: #64748B !important;
+
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+
+  margin-top: 8px;
+}
+
+
+/* =====================================================
+   INSTRUMENT DESCRIPTION
+===================================================== */
+
+#nt-history-modal .nt-history-story {
+  background: transparent !important;
+
+  border: 0;
+  border-top: 1px solid #DCE4ED;
+  border-radius: 0;
+
+  padding: 18px 0 0;
+  margin-top: 20px;
+}
+
+#nt-history-story-title {
+  color: #4E79BD !important;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  margin-bottom: 10px;
+}
+
+#nt-history-story-text {
+  color: #405875 !important;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  margin: 0;
+}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 
@@ -20991,7 +21442,7 @@ function renderMarketIndices({
 
           changeText =
             `${absoluteChange >= 0 ? "+" : ""}` +
-            `${formatNumber(absoluteChange)} %-pt`;
+            `${formatNumber(absoluteChange)}`;
 
         }
 
@@ -24851,7 +25302,7 @@ function drawMarketHistoryChart(){
 
   if(!points.length){
 
-    ctx.fillStyle = "#a9c8df";
+ctx.fillStyle = "#64748B";
     ctx.font = "13px Arial";
     ctx.textAlign = "center";
 
@@ -24950,11 +25401,11 @@ function drawMarketHistoryChart(){
     ctx.moveTo(pad.left, yy);
     ctx.lineTo(width - pad.right, yy);
 
-    ctx.strokeStyle = "#244c6c";
-    ctx.lineWidth = 1;
+ctx.strokeStyle = "#DCE4ED";
+ctx.lineWidth = 0.8;
     ctx.stroke();
 
-    ctx.fillStyle = "#a9c8df";
+   ctx.fillStyle = "#64748B";
 
     ctx.fillText(
       tick.toLocaleString(
@@ -24977,7 +25428,7 @@ function drawMarketHistoryChart(){
 
   ctx.textAlign = "center";
   ctx.textBaseline = "top";
-  ctx.fillStyle = "#a9c8df";
+ ctx.fillStyle = "#64748B";
 
   for(let i = 0; i <= ticks; i++){
 
@@ -25015,23 +25466,7 @@ function drawMarketHistoryChart(){
      PRICE AREA GRADIENT
   ====================================== */
 
-  const gradient =
-    ctx.createLinearGradient(
-      0,
-      pad.top,
-      0,
-      pad.top + plotH
-    );
 
-  gradient.addColorStop(
-    0,
-    "rgba(69,207,239,.38)"
-  );
-
-  gradient.addColorStop(
-    1,
-    "rgba(69,207,239,0)"
-  );
 
   ctx.beginPath();
 
@@ -25060,8 +25495,8 @@ function drawMarketHistoryChart(){
 
   ctx.closePath();
 
-  ctx.fillStyle = gradient;
-  ctx.fill();
+ctx.fillStyle = "rgba(78,121,189,0.10)";
+ctx.fill();
 
   /* ======================================
      PRICE LINE
@@ -25082,8 +25517,8 @@ function drawMarketHistoryChart(){
 
   });
 
-  ctx.strokeStyle = "#73e2fa";
-  ctx.lineWidth = 2.2;
+ctx.strokeStyle = "#4E79BD";
+ctx.lineWidth = 1.8;
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
   ctx.stroke();
@@ -25107,8 +25542,8 @@ function drawMarketHistoryChart(){
     ctx.moveTo(xx, pad.top);
     ctx.lineTo(xx, pad.top + plotH);
 
-    ctx.strokeStyle =
-      "rgba(255,255,255,.65)";
+ctx.strokeStyle =
+  "rgba(16,39,68,0.45)";
 
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
@@ -25118,12 +25553,12 @@ function drawMarketHistoryChart(){
     ctx.beginPath();
     ctx.arc(xx, yy, 4.5, 0, Math.PI * 2);
 
-    ctx.fillStyle = "#ffffff";
-    ctx.fill();
+ctx.fillStyle = "#FFFFFF";
+ctx.fill();
 
-    ctx.strokeStyle = "#45cfef";
-    ctx.lineWidth = 2;
-    ctx.stroke();
+ctx.strokeStyle = "#4E79BD";
+ctx.lineWidth = 2;
+ctx.stroke()
 
     if(tooltip){
 
