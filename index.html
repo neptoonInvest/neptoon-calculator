@@ -14069,6 +14069,19 @@ body{
   font-variant-numeric:tabular-nums;
 }
 
+/* =====================================================
+   VIEWER · PDF DELIVERY · EMAIL INPUT
+===================================================== */
+
+input[type="email"]{
+  height:34px !important;
+  min-height:34px !important;
+  padding:0 12px !important;
+  font-size:12px !important;
+  box-sizing:border-box !important;
+  border-radius:0 !important;
+  margin-bottom:8px !important;
+}
 
 </style>
 
@@ -21236,7 +21249,7 @@ pdf.setFontSize(6.8);
 pdf.setTextColor(...MUTED);
 
 pdf.text(
-  clean(subMeta),
+  clean(assetClass),
   LEFT+2,
   y+9
 );
