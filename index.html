@@ -29414,6 +29414,29 @@ function getDanishFundMetrics(
     ==========================================
   */
 
+
+/* =====================================================
+   STRATEGY GAME · PERMANENT FOOTER ACCESS
+===================================================== */
+
+window.openStrategyGameFromFooter = function(){
+
+  const original =
+    document.getElementById("nt-floating-plus");
+
+  if(!original) return;
+
+  original.click();
+
+  document
+    .getElementById("nt-game-invitation")
+    ?.remove();
+
+};
+
+
+
+
   /*
     ==========================================
     4 · CUSTOM PORTFOLIO   MATH
