@@ -29254,8 +29254,13 @@ function drawMarketHistoryChart(){
 
   const ctx = canvas.getContext("2d");
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, width, height);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.clearRect(0, 0, width, height);
+
+/* WHITE CANVAS BACKGROUND */
+
+ctx.fillStyle = "#FFFFFF";
+ctx.fillRect(0, 0, width, height);
 
   const points = ntHistoryFilterPrices(
     ntHistoryPrices,
@@ -30563,13 +30568,13 @@ function drawAssetHistoryChart(series){
 
     });
 
-    ctx.strokeStyle = s.color;
-    ctx.lineWidth = muted ? 1.2 : 2.3;
-    ctx.globalAlpha = muted ? .18 : 1;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+ctx.strokeStyle = s.color;
+ctx.lineWidth = muted ? 1.8 : 3.0;
+ctx.globalAlpha = muted ? .45 : 1;
+ctx.lineJoin = "round";
+ctx.lineCap = "round";
+ctx.stroke();
+ctx.globalAlpha = 1;
 
   });
 
