@@ -31110,16 +31110,15 @@ function initStrategyGameInvitation(){
      OPEN EXISTING STRATEGY GAME
   ============================================ */
 
-  invitation
-    .querySelector(".nt-game-invite-open")
-    .addEventListener("click", () => {
+invitation
+  .querySelector(".nt-game-invite-open")
+  .addEventListener("click", () => {
 
-      original.click();
+    original.click();
 
-      dismiss();
+    invitation.remove();
 
-    });
-
+  });
 
   /* ============================================
      CLOSE INVITATION
