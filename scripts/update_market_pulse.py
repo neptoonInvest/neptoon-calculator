@@ -1,9 +1,9 @@
-
 import os
 import json
 import math
 import urllib.request
 import urllib.parse
+from urllib.error import HTTPError
 
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
@@ -360,7 +360,7 @@ def main():
     updated_count = 0
 
     # ---------------------------------------------
-    # LIVE MODE · ALL 19 INSTRUMENTS
+    # LIVE MODE · ALL CONFIGURED INSTRUMENTS
     # ---------------------------------------------
 
     if MODE == "live":
@@ -379,6 +379,19 @@ def main():
                     "LIVE OK:",
                     ticker,
                     quote["realtimePrice"]
+                )
+
+            except HTTPError as error:
+
+                if error.code in (401, 403):
+                    raise RuntimeError(
+                        f"EODHD authorization failed: HTTP {error.code}"
+                    ) from None
+
+                print(
+                    "LIVE HTTP ERROR:",
+                    ticker,
+                    error
                 )
 
             except Exception as error:
@@ -415,6 +428,19 @@ def main():
                     quote["return"]
                 )
 
+            except HTTPError as error:
+
+                if error.code in (401, 403):
+                    raise RuntimeError(
+                        f"EODHD authorization failed: HTTP {error.code}"
+                    ) from None
+
+                print(
+                    "OFFICIAL CLOSE HTTP ERROR:",
+                    ticker,
+                    error
+                )
+
             except Exception as error:
 
                 print(
@@ -431,12 +457,10 @@ def main():
 
     if updated_count == 0:
 
-        print(
-            "No valid new quotes. "
-            "Existing JSON preserved."
+        raise RuntimeError(
+            f"Market Pulse update failed. Mode: {MODE}. "
+            "No valid new quotes. Existing JSON preserved."
         )
-
-        return
 
     result["updatedAt"] = datetime.now(
         timezone.utc
