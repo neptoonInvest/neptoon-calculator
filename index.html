@@ -14650,6 +14650,205 @@ div:has(> #mywealth-history-canvas){
   line-height:1.65 !important;
 }
 
+/* =====================================================
+   WEALTH PLAN · COMPACT HOLDINGS OVERVIEW
+===================================================== */
+
+.wealthplan-holdings{
+  background:#FFFFFF !important;
+  background-image:none !important;
+  color:#102744 !important;
+
+  border:1px solid #BACCE0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+
+  padding:10px !important;
+  box-sizing:border-box !important;
+}
+
+
+/* =====================================================
+   HOLDINGS HEADER
+===================================================== */
+
+.wealthplan-holdings-title{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+
+  background:#FFFFFF !important;
+  color:#102744 !important;
+
+  font-size:11px !important;
+  font-weight:700 !important;
+  letter-spacing:0.5px !important;
+  text-transform:uppercase !important;
+
+  padding:4px 8px 10px !important;
+  margin:0 !important;
+
+  border-bottom:2px solid #D6E4F3 !important;
+}
+
+.wealthplan-holdings-weight-label{
+  color:#64748B !important;
+  font-size:9px !important;
+  font-weight:500 !important;
+}
+
+
+/* =====================================================
+   INDIVIDUAL HOLDING · ALTERNATING ROWS
+===================================================== */
+
+.wealthplan-holding-row{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+
+  gap:3px !important;
+  padding:9px 8px !important;
+  margin:0 !important;
+
+  background:#FFFFFF !important;
+  background-image:none !important;
+
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+
+  box-sizing:border-box !important;
+}
+
+.wealthplan-holding-row:nth-child(even){
+  background:#F1F5F9 !important;
+}
+
+.wealthplan-holding-row:nth-child(odd){
+  background:#FFFFFF !important;
+}
+
+
+/* =====================================================
+   LINE 1 · INSTRUMENT NAME + WEIGHT
+===================================================== */
+
+.wealthplan-holding-top{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+
+  gap:10px !important;
+  width:100% !important;
+}
+
+.wealthplan-holding-name{
+  flex:1 !important;
+  min-width:0 !important;
+
+  color:#102744 !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  line-height:1.35 !important;
+
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+
+.wealthplan-holding-weight{
+  color:#102744 !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  line-height:1.35 !important;
+
+  font-variant-numeric:tabular-nums !important;
+  white-space:nowrap !important;
+  text-align:right !important;
+  flex-shrink:0 !important;
+}
+
+
+/* =====================================================
+   LINE 2 · SUB ASSET CLASS
+===================================================== */
+
+.wealthplan-holding-classification{
+  color:#405875 !important;
+  font-size:10px !important;
+  font-weight:500 !important;
+  line-height:1.3 !important;
+
+  margin:0 !important;
+  padding:0 !important;
+}
+
+
+/* =====================================================
+   LINE 3 · ALL INSTRUMENT METADATA
+===================================================== */
+
+.wealthplan-holding-identifiers{
+  color:#64748B !important;
+  font-size:9px !important;
+  font-weight:400 !important;
+  line-height:1.3 !important;
+
+  letter-spacing:0 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+
+  margin:0 !important;
+  padding:0 !important;
+}
+
+
+/* =====================================================
+   MOBILE · SEVEN HOLDINGS COMPACT VIEW
+===================================================== */
+
+@media (max-width:600px){
+
+  .wealthplan-holdings{
+    padding:6px !important;
+  }
+
+  .wealthplan-holdings-title{
+    padding:4px 7px 8px !important;
+    font-size:10px !important;
+  }
+
+  .wealthplan-holding-row{
+    padding:6px 7px !important;
+    gap:2px !important;
+  }
+
+  .wealthplan-holding-top{
+    gap:8px !important;
+  }
+
+  .wealthplan-holding-name{
+    font-size:11px !important;
+    line-height:1.3 !important;
+  }
+
+  .wealthplan-holding-weight{
+    font-size:12px !important;
+    line-height:1.3 !important;
+  }
+
+  .wealthplan-holding-classification{
+    font-size:10px !important;
+    line-height:1.3 !important;
+  }
+
+  .wealthplan-holding-identifiers{
+    font-size:9px !important;
+    line-height:1.3 !important;
+  }
+
+}
+
 </style>
 
 
@@ -29962,13 +30161,13 @@ function renderPlanDetails(){
 
   /*
     ==========================================
-    HOLDINGS HTML
+    HOLDINGS HTML · COMPACT THREE-LINE DESIGN
     ==========================================
   */
 
   const title =
     da
-      ? "Beholdninger"
+      ? "Instrumenter"
       : "Holdings";
 
 
@@ -29984,35 +30183,8 @@ function renderPlanDetails(){
           ${title} (${holdings.length})
         </span>
 
-      </div>
-
-
-      <!-- COLUMN HEADINGS -->
-
-      <div class="wealthplan-holdings-header">
-
-        <span>
-          Instrument
-        </span>
-
-        <span>
-          ${da ? "Aktivklasse" : "Asset class"}
-        </span>
-
-        <span>
-          Type
-        </span>
-
-        <span>
-          ISIN
-        </span>
-
-        <span>
-          CCY
-        </span>
-
-        <span class="wealthplan-holding-weight">
-          ${da ? "Vægt" : "Weight"}
+        <span class="wealthplan-holdings-weight-label">
+          ${da ? "Andel" : "Weight"}
         </span>
 
       </div>
@@ -30024,57 +30196,39 @@ function renderPlanDetails(){
 
         <div class="wealthplan-holding-row">
 
-          <!-- INSTRUMENT -->
+          <!-- LINE 1 · INSTRUMENT + WEIGHT -->
 
-          <div class="wealthplan-holding-name">
+          <div class="wealthplan-holding-top">
 
-            ${esc(h.name)}
+            <div class="wealthplan-holding-name">
+              ${esc(h.name)}
+            </div>
 
-            ${h.meta.length ? `
-
-              <div class="wealthplan-holding-meta">
-
-                ${h.meta.map(esc).join(" · ")}
-
-              </div>
-
-            ` : ""}
+            <div class="wealthplan-holding-weight">
+              ${formatWeight(h.weight)}
+            </div>
 
           </div>
 
 
-          <!-- ASSET CLASS -->
+          <!-- LINE 2 · SUB ASSET CLASS -->
 
-          <div class="wealthplan-holding-class">
+          <div class="wealthplan-holding-classification">
             ${esc(h.assetClass)}
           </div>
 
 
-          <!-- TYPE -->
+          <!-- LINE 3 · ALL INSTRUMENT METADATA -->
 
-          <div class="wealthplan-holding-type">
-            ${esc(h.type)}
-          </div>
+          <div class="wealthplan-holding-identifiers">
 
+            ${[
+              h.type,
+              h.isin,
+              h.ccy,
+              ...h.meta
+            ].map(esc).join(" · ")}
 
-          <!-- ISIN -->
-
-          <div class="wealthplan-holding-isin">
-            ${esc(h.isin)}
-          </div>
-
-
-          <!-- CURRENCY -->
-
-          <div class="wealthplan-holding-ccy">
-            ${esc(h.ccy)}
-          </div>
-
-
-          <!-- WEIGHT -->
-
-          <div class="wealthplan-holding-weight">
-            ${formatWeight(h.weight)}
           </div>
 
         </div>
