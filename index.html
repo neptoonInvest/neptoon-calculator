@@ -14989,6 +14989,239 @@ div:has(> #mywealth-history-canvas){
   display:none !important;
 }
 
+/* =====================================================
+   STRATEGY GAME · FLOATING INVITATION
+===================================================== */
+
+/* HIDE LEGACY PLUS BUTTON */
+
+#nt-floating-plus{
+  display:none !important;
+}
+
+
+/* INVITATION CONTAINER */
+
+#nt-game-invitation{
+  position:fixed;
+
+  right:16px;
+  bottom:calc(75px + env(safe-area-inset-bottom, 0px));
+
+  z-index:900;
+
+  display:flex;
+  align-items:stretch;
+
+  background:#102744;
+  border:1px solid #405875;
+  border-radius:0;
+  box-shadow:none;
+
+  max-width:calc(100vw - 32px);
+  box-sizing:border-box;
+}
+
+
+/* MAIN GAME BUTTON */
+
+.nt-game-invite-open{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+
+  padding:10px 12px;
+
+  color:#FFFFFF;
+  cursor:pointer;
+  text-align:left;
+}
+
+
+/* GOLD TROPHY */
+
+.nt-game-invite-open svg{
+  width:23px;
+  height:23px;
+
+  color:#D8BC78;
+  flex-shrink:0;
+}
+
+
+/* INVITATION TEXT */
+
+.nt-game-invite-text{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.nt-game-invite-text strong{
+  color:#FFFFFF;
+
+  font-size:11px;
+  font-weight:600;
+  line-height:1.3;
+}
+
+.nt-game-invite-text span{
+  color:#A8C6E8;
+
+  font-size:10px;
+  font-weight:400;
+  line-height:1.3;
+}
+
+
+/* OPEN ARROW */
+
+.nt-game-invite-arrow{
+  color:#FFFFFF;
+
+  font-size:20px;
+  font-weight:400;
+
+  margin-left:3px;
+}
+
+
+/* DISMISS BUTTON */
+
+.nt-game-invite-close{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:30px;
+  flex-shrink:0;
+
+  padding:0;
+
+  background:transparent;
+  border:0;
+  border-left:1px solid #405875;
+  border-radius:0;
+  box-shadow:none;
+
+  color:#A8C6E8;
+  font-size:19px;
+
+  cursor:pointer;
+}
+
+
+/* HOVER STATES */
+
+.nt-game-invite-open:hover{
+  background:#193654;
+}
+
+.nt-game-invite-close:hover{
+  background:#193654;
+  color:#FFFFFF;
+}
+
+/* =====================================================
+   GLOBAL FOOTER · STRATEGY GAME
+===================================================== */
+
+.app-footer-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 20px;
+}
+
+
+/* STRATEGY GAME BUTTON */
+
+.app-footer-strategy{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+
+  min-height:32px;
+  padding:5px 12px;
+
+  background:transparent;
+  border:1px solid #806F4D;
+  border-radius:0;
+  box-shadow:none;
+
+  color:#D8BC78;
+
+  font-family:inherit;
+  font-size:11px;
+  font-weight:500;
+
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+
+/* TROPHY */
+
+.app-footer-strategy svg{
+  width:19px;
+  height:19px;
+
+  color:#D8BC78;
+  flex-shrink:0;
+}
+
+
+/* ARROW */
+
+.app-footer-strategy-arrow{
+  font-size:19px;
+  line-height:1;
+  margin-left:3px;
+}
+
+
+/* HOVER */
+
+.app-footer-strategy:hover{
+  background:rgba(216,188,120,.08);
+  border-color:#D8BC78;
+  color:#F1DDA7;
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  .app-footer-top{
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .app-footer-strategy{
+    min-height:30px;
+    padding:4px 10px;
+    font-size:10px;
+  }
+
+  .app-footer-strategy svg{
+    width:17px;
+    height:17px;
+  }
+
+}
+
+#nav-portfolios-badge[hidden]{
+  display:none !important;
+}
+
 </style>
 
 
@@ -17335,17 +17568,56 @@ div:has(> #mywealth-history-canvas){
   <div class="app-footer-inner">
 
     <!-- BRAND -->
+<!-- =========================================
+     BRAND & STRATEGY GAME
+========================================= -->
 
-    <div class="app-footer-brand">
+<div class="app-footer-top">
 
-      <strong>NEPTOON WEALTH</strong>
+  <div class="app-footer-brand">
 
-      <span data-lang="footerTagline">
-        Financial modelling & investment analytics
-      </span>
+    <strong>NEPTOON WEALTH</strong>
 
-    </div>
+    <span data-lang="footerTagline">
+      Financial modelling & investment analytics
+    </span>
 
+  </div>
+
+  <button
+    type="button"
+    class="app-footer-strategy"
+    onclick="openStrategyGameFromFooter()"
+  >
+
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M8 21h8M12 17v4"/>
+      <path d="M7 4h10v7a5 5 0 0 1-10 0z"/>
+      <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+      <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+    </svg>
+
+    <span data-lang="footerStrategyGame">
+      Strategy Game
+    </span>
+
+    <span class="app-footer-strategy-arrow">
+      ›
+    </span>
+
+  </button>
+
+</div>
 
     <!-- DISCLAIMER -->
 
@@ -18097,18 +18369,17 @@ const HERO = {
 
     icon: 'layers',
 
-    en: [
-      'NEPTOON VIEWER · PORTFOLIOS',
-      'Choose your Wealth Plans',
-      'Find ready-made investment plans that match your risk preference.'
-    ],
+en: [
+  "NEPTOON · PORTFOLIOS",
+  "Your investment plans",
+  "Compare ready-made investment plans and your own portfolios from the Strategy Game."
+],
 
-    da: [
-      'NEPTOON VIEWER · PORTEFØLJER',
-      'Vælg dine investeringsplaner',
-      'Find færdige investeringsplaner, der passer til din risikopræference.'
-    ]
-
+da: [
+  "NEPTOON · PORTEFØLJER",
+  "Dine investeringsplaner",
+  "Sammenlign færdige investeringsplaner og dine egne porteføljer fra strategispillet."
+],
   },
 
 
@@ -18791,6 +19062,7 @@ mwEmailPlaceholder : "Your email address",
   mwVerdictPillB: "RELECTIONS",
   tmIntroAction: "Press Play to experience the journey.",
 
+
   welcomeMethodKicker:
     "THE METHOD BEHIND THE NUMBERS",
 
@@ -18811,6 +19083,7 @@ mwEmailPlaceholder : "Your email address",
 
   welcomeMethodReturnNote:
     "Estimates, not promises.",
+footerStrategyGame: "Strategy Game",
 
   welcomeMethodRiskPill:
     "RISK",
@@ -18916,6 +19189,7 @@ welcomeMethodRiskTitle: "Investeringsrisiko",
     welcomePlansText:
       "Find færdige formueplaner ud fra din risikopræference.",
     viewPlans: "Se formueplaner",
+footerStrategyGame: "Strategispillet",
 
     viewHistory: "Se historik →",
 
@@ -23564,6 +23838,25 @@ async function receiveCustomLevelPortfolios(
     );
   }
 
+/* =====================================================
+   PORTFOLIOS · CUSTOM PORTFOLIO BADGE
+===================================================== */
+
+function updateCustomPortfolioBadge(){
+
+  const badge =
+    document.getElementById("nav-portfolios-badge");
+
+  if(!badge) return;
+
+  const count = CUSTOM_PORTFOLIOS.length;
+
+  badge.textContent = count;
+
+  badge.hidden = count === 0;
+
+}
+
   /*
     ==========================================
     A · BUILD CUSTOM MODELS
@@ -23676,6 +23969,7 @@ async function receiveCustomLevelPortfolios(
   openTab("portfolios");
 
   renderPortfolios();
+  updateCustomPortfolioBadge();
 
   console.log(
     "CUSTOM GAME PORTFOLIOS IMPORTED",
@@ -25997,7 +26291,6 @@ function renderWealthPlanEmail(){
 
 	
 
-
 function renderNav(){
 
   const L =
@@ -26012,27 +26305,72 @@ function renderNav(){
       ? APP.myWealth.ids.length
       : 0;
 
+  /* ==========================================
+     PORTFOLIOS · CUSTOM PORTFOLIO COUNT
+  ========================================== */
+
+  const customPortfolioCount =
+    Array.isArray(CUSTOM_PORTFOLIOS)
+      ? CUSTOM_PORTFOLIOS.length
+      : 0;
+
+
   $('bottom-nav').innerHTML = NAV.map(([id, ico]) => {
 
     const label =
       L[id] || id;
 
-    const navIcon =
-      id === "mywealth"
-        ? `
-          <span class="nav-icon-wrap">
-            ${icon(ico)}
+    let navIcon = icon(ico);
 
-            <span
-              class="nav-count-badge"
-              id="mywealth-nav-badge"
-            >
-              ${myWealthCount}
-            </span>
 
+    /* ==========================================
+       MYWEALTH BADGE
+    ========================================== */
+
+    if(id === "mywealth"){
+
+      navIcon = `
+        <span class="nav-icon-wrap">
+
+          ${icon(ico)}
+
+          <span
+            class="nav-count-badge"
+            id="mywealth-nav-badge"
+          >
+            ${myWealthCount}
           </span>
-        `
-        : icon(ico);
+
+        </span>
+      `;
+
+    }
+
+
+    /* ==========================================
+       CUSTOM PORTFOLIOS BADGE
+    ========================================== */
+
+    if(id === "portfolios"){
+
+      navIcon = `
+        <span class="nav-icon-wrap">
+
+          ${icon(ico)}
+
+          <span
+            class="nav-count-badge"
+            id="nav-portfolios-badge"
+            ${customPortfolioCount === 0 ? "hidden" : ""}
+          >
+            ${customPortfolioCount}
+          </span>
+
+        </span>
+      `;
+
+    }
+
 
     return `
       <button
@@ -26049,9 +26387,6 @@ function renderNav(){
   }).join('');
 
 }
-
-
-
 /* ==========================================
    MYWEALTH · UPDATE BADGE WITHOUT NAV RENDER
 ========================================== */
@@ -29277,9 +29612,56 @@ function renderHeroes(){
             ${esc(d[1])}
           </h1>
 
-          <p>
+               <p>
             ${esc(d[2])}
           </p>
+
+          ${el.dataset.hero === "portfolios" ? `
+
+            <div class="hero-portfolio-sources">
+
+              <div class="hero-portfolio-source">
+
+                ${icon("layers")}
+
+                <span>
+                  ${APP.lang === "da"
+                    ? "Investeringsplaner"
+                    : "Wealth Plans"}
+                </span>
+
+              </div>
+
+              <div class="hero-portfolio-source strategy">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 21h8M12 17v4"/>
+                  <path d="M7 4h10v7a5 5 0 0 1-10 0z"/>
+                  <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+                  <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+                </svg>
+
+                <span>
+                  ${APP.lang === "da"
+                    ? "Egne porteføljer"
+                    : "Own portfolios"}
+                </span>
+
+              </div>
+
+            </div>
+
+          ` : ""}
 
         </div>
 
@@ -30430,7 +30812,143 @@ function currentSelection(){
 /* =====================================================
    14 · SEND TO MYWEALTH
 ===================================================== */
+/* =====================================================
+   STRATEGY GAME · FLOATING INVITATION
+===================================================== */
 
+function initStrategyGameInvitation(){
+
+  const original =
+    document.getElementById("nt-floating-plus");
+
+  if(!original) return;
+
+  document
+    .getElementById("nt-game-invitation")
+    ?.remove();
+
+  const storageKey =
+    "nt-strategy-invitation-dismissed";
+
+  if(localStorage.getItem(storageKey) === "1"){
+    return;
+  }
+
+  const da = APP.lang === "da";
+
+  const invitation =
+    document.createElement("div");
+
+  invitation.id = "nt-game-invitation";
+
+  invitation.innerHTML = `
+
+    <button
+      type="button"
+      class="nt-game-invite-open"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        width="23"
+        height="23"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M8 21h8M12 17v4"/>
+        <path d="M7 4h10v7a5 5 0 0 1-10 0z"/>
+        <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+        <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+      </svg>
+
+      <div class="nt-game-invite-text">
+
+        <strong>
+          ${
+            da
+              ? "Test din investeringsstrategi"
+              : "Test your investment strategy"
+          }
+        </strong>
+
+        <span>
+          ${
+            da
+              ? "10 niveauer · Spil gratis"
+              : "10 levels · Play for free"
+          }
+        </span>
+
+      </div>
+
+      <span class="nt-game-invite-arrow">
+        ›
+      </span>
+
+    </button>
+
+
+    <!-- DISMISS INVITATION -->
+
+    <button
+      type="button"
+      class="nt-game-invite-close"
+      aria-label="${
+        da
+          ? "Luk invitation"
+          : "Dismiss invitation"
+      }"
+    >
+      ×
+    </button>
+
+  `;
+
+
+  /* ============================================
+     DISMISS AND REMEMBER
+  ============================================ */
+
+  const dismiss = () => {
+
+    localStorage.setItem(storageKey, "1");
+
+    invitation.remove();
+
+  };
+
+
+  /* ============================================
+     OPEN EXISTING STRATEGY GAME
+  ============================================ */
+
+  invitation
+    .querySelector(".nt-game-invite-open")
+    .addEventListener("click", () => {
+
+      original.click();
+
+      dismiss();
+
+    });
+
+
+  /* ============================================
+     CLOSE INVITATION
+  ============================================ */
+
+  invitation
+    .querySelector(".nt-game-invite-close")
+    .addEventListener("click", dismiss);
+
+
+  document.body.appendChild(invitation);
+
+}
 
 /* =====================================================
    15 · MYWEALTH DISPLAY
@@ -34678,7 +35196,7 @@ document.addEventListener("visibilitychange", () => {
 
 
 }
-
+initStrategyGameInvitation();
 initializeApp();
 bindWealthPlanEmail();
 
