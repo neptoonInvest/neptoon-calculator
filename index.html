@@ -14324,7 +14324,14 @@ div:has(> #mywealth-history-canvas){
   white-space:nowrap !important;
   margin:0 !important;
 }
+/* =====================================================
+   GLOBAL MARKET TICKER · POSITIVE RETURN
+===================================================== */
 
+#globalMarketTicker .up,
+#globalMarketTicker .positive{
+  color:#81C995 !important;
+}
 
 </style>
 
@@ -29502,24 +29509,31 @@ function renderPlanDetails(){
         Asset class
       */
 
-const assetClass = da
-  ? h.classMajor || "—"
-  : h.class_major_eng || "—";
+      const assetClass = da
+        ? h.classMajor || "—"
+        : h.class_major_eng || "—";
 
-const yesNo = value => {
-  if(value === true) return T("Yes","Ja");
-  if(value === false) return T("No","Nej");
-  return "—";
-};
+      const yesNo = value => {
 
-const subMeta = [
-  assetClass,
-  h.tickerExchange || "—",
-  `${T("Acc","Akk")}: ${yesNo(h.isAcc)}`,
-  `${T("Active","Aktiv")}: ${yesNo(h.isActive)}`,
-  `${T("Positive list","Positivliste")}: ${yesNo(h.isPositivliste)}`
-].join(" · ");
+        if(value === true){
+          return da ? "Ja" : "Yes";
+        }
 
+        if(value === false){
+          return da ? "Nej" : "No";
+        }
+
+        return "—";
+
+      };
+
+      const subMeta = [
+        assetClass,
+        h.tickerExchange || "—",
+        `${da ? "Akk" : "Acc"}: ${yesNo(h.isAcc)}`,
+        `${da ? "Aktiv" : "Active"}: ${yesNo(h.isActive)}`,
+        `${da ? "Positivliste" : "Positive list"}: ${yesNo(h.isPositivliste)}`
+      ].join(" · ");
 
       /*
         Instrument type
