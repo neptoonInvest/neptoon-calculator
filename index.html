@@ -15222,6 +15222,154 @@ div:has(> #mywealth-history-canvas){
   display:none !important;
 }
 
+/* =====================================================
+   PORTFOLIO HERO · INVESTMENT SOURCES
+===================================================== */
+
+[data-hero="portfolios"] .hero-portfolio-sources{
+
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  grid-column:1 / -1;
+  flex:0 0 100%;
+
+  gap:8px;
+
+  width:100%;
+  max-width:242px;
+
+  margin:12px auto 4px;
+
+  justify-self:center;
+  align-self:center;
+
+}
+
+
+/* SOURCE TILES */
+
+[data-hero="portfolios"] .hero-portfolio-source{
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:center;
+
+  gap:7px;
+
+  min-height:65px;
+  padding:10px 6px;
+
+  background:#102744;
+  border:1px solid #102744;
+  border-radius:0;
+
+  color:#FFFFFF;
+
+  font-size:11px;
+  font-weight:500;
+  text-align:center;
+
+  box-sizing:border-box;
+
+}
+
+
+/* LABELS */
+
+[data-hero="portfolios"] .hero-portfolio-source span{
+
+  color:#FFFFFF !important;
+
+}
+
+
+/* ICONS */
+
+[data-hero="portfolios"] .hero-portfolio-source svg,
+[data-hero="portfolios"] .hero-portfolio-source.strategy svg{
+
+  width:25px !important;
+  height:25px !important;
+
+  color:#75B9E6 !important;
+  stroke:#75B9E6 !important;
+  stroke-width:1.6;
+
+  flex-shrink:0;
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  [data-hero="portfolios"] .hero-portfolio-source{
+
+    min-height:60px;
+    font-size:10px;
+    padding:8px 4px;
+
+  }
+
+  [data-hero="portfolios"] .hero-portfolio-source svg{
+
+    width:23px !important;
+    height:23px !important;
+
+  }
+
+}
+
+/* =====================================================
+   PORTFOLIOS · SELECTION HEADING
+===================================================== */
+
+.portfolio-selection-heading{
+
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+
+  gap:5px;
+
+  padding:12px 12px 10px !important;
+
+  box-sizing:border-box;
+
+}
+
+.portfolio-selection-title{
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:10px;
+
+}
+
+.portfolio-selection-title h2{
+
+  margin:0;
+
+}
+
+.portfolio-selection-heading p{
+
+  margin:0;
+
+  color:#405875;
+
+  font-size:11px;
+  font-weight:400;
+  line-height:1.5;
+
+}
+
 </style>
 
 
@@ -16072,32 +16220,42 @@ div:has(> #mywealth-history-canvas){
 
   <div class="section">
 
-    <!-- ================================================
-         WEALTH PLAN SELECTION
-    ================================================= -->
+<!-- ================================================
+     WEALTH PLAN SELECTION
+================================================= -->
 
-    <div class="section-heading">
+<div class="section-heading portfolio-selection-heading">
 
-      <h2 data-lang="yourPlans">
-        Your Wealth Plans
-      </h2>
+  <div class="portfolio-selection-title">
 
-      <span
-        class="hint"
-        id="portfolios-count"
-      ></span>
+    <h2 data-lang="yourPlans">
+      Your Wealth Plans
+    </h2>
 
-    </div>
+    <span
+      class="hint"
+      id="portfolios-count"
+    ></span>
 
-    <div
-      class="basket"
-      id="portfolios-basket"
-    ></div>
+  </div>
+
+  <p data-lang="portfolioSelectionIntro">
+    Select up to five portfolios from ready-made
+    investment plans and your own strategies.
+  </p>
+
+</div>
 
 
-    <!-- ================================================
-         SELECTED PORTFOLIO OVERVIEW
-    ================================================= -->
+<div
+  class="basket"
+  id="portfolios-basket"
+></div>
+
+
+<!-- ================================================
+     SELECTED PORTFOLIO OVERVIEW
+================================================= -->
 
     <div
       id="plan-details"
@@ -18987,6 +19145,7 @@ plansHistorySubtitle:
   "Compare up to 5 Wealth Plans. Total return index EUR (rebased to 100).",
 wealthPlan: "Wealth Plan",
     yourInvestments: "Your investments",
+portfolioSelectionIntro: "Select up to five portfolios from ready-made investment plans and your own strategies.",
 
     assetsHistoryKicker: "NEPTOON · ASSETS",
     assetsHistoryTitle: "Historical performance",
@@ -19184,6 +19343,8 @@ mwAccumReturn: "Acc. return",
 welcomeMethodReturnTitle: "Forventet afkast",
 welcomeMethodRiskTitle: "Investeringsrisiko",
     viewAssets: "Se værdipapirer",
+
+portfolioSelectionIntro: "Vælg op til fem porteføljer blandt færdige investeringsplaner og dine egne strategier.",
 
     portfolios: "Porteføljer",
     welcomePlansText:
