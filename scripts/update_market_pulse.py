@@ -34,7 +34,85 @@ NEW_YORK = ZoneInfo("America/New_York")
 # SHARED WITH DAILY MARKET HISTORY
 # =====================================================
 
+# =====================================================
+# 00 · INSTRUMENTS
+# STATIC UNIVERSE + DYNAMIC GLOBAL TOP 20
+# =====================================================
+
 CONFIG = Path("market_instruments.json")
+
+INSTRUMENTS_URL = (
+    "https://neptooninvest.github.io/"
+    "neptoon-data/instruments_v1.json"
+)
+
+
+def load_top20_stocks():
+
+    request = urllib.request.Request(
+        INSTRUMENTS_URL,
+        headers={
+            "User-Agent": "NeptoonMarketPulse/1.0"
+        }
+    )
+
+    with urllib.request.urlopen(
+        request,
+        timeout=30
+    ) as response:
+
+        payload = json.load(response)
+
+    instruments = (
+        payload
+        if isinstance(payload, list)
+        else payload["instruments"]
+    )
+
+    stocks = []
+
+    for item in instruments:
+
+        try:
+
+            if float(item.get("classNo")) != 100:
+                continue
+
+            market_value = float(item["marketValueDKK"])
+
+            ticker = str(
+                item.get("tickerExchange") or ""
+            ).strip().upper()
+
+            if not ticker or not math.isfinite(market_value):
+                continue
+
+            stocks.append((ticker, market_value))
+
+        except (TypeError, ValueError, KeyError):
+            continue
+
+    stocks.sort(
+        key=lambda x: x[1],
+        reverse=True
+    )
+
+    top20 = [
+        ticker
+        for ticker, market_value in stocks[:20]
+    ]
+
+    if len(top20) < 20:
+        raise ValueError(
+            "Insufficient stocks for dynamic Top 20"
+        )
+
+    print("DYNAMIC TOP 20:")
+
+    for rank, ticker in enumerate(top20, start=1):
+        print(rank, ticker)
+
+    return top20
 
 
 def load_tickers():
@@ -45,9 +123,6 @@ def load_tickers():
     ) as file:
 
         payload = json.load(file)
-
-    # Same configuration used by
-    # update_market_history.py
 
     tickers = payload["tickers"]
 
@@ -61,10 +136,6 @@ def load_tickers():
         for t in tickers
     ]
 
-
-    # Validate shared instrument configuration.
-    # The number of instruments may grow over time.
-
     if (
         not tickers
         or len(set(tickers)) != len(tickers)
@@ -74,8 +145,28 @@ def load_tickers():
             "Invalid or duplicate market tickers"
         )
 
+    print("Static instruments:", len(tickers))
+
+    # Extend universe in live mode only.
+
+    if MODE == "live":
+
+        top20 = load_top20_stocks()
+
+        added = [
+            ticker
+            for ticker in top20
+            if ticker not in tickers
+        ]
+
+        tickers = list(dict.fromkeys(
+            tickers + top20
+        ))
+
+        print("Dynamic instruments added:", added)
+
     print(
-        "Market instruments loaded:",
+        "Total market instruments:",
         len(tickers)
     )
 
