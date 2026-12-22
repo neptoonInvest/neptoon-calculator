@@ -33303,11 +33303,11 @@ function populateMarketInstruments(){
       Number(a.marketValueDKK)
     )
     .slice(0, 20)
-    .map(x => ({
-      tickerExchange: x.tickerExchange,
-      name: x.shortName || x.instrumentName || x.tickerExchange,
-      currency: x.ccy
-    }));
+.map(x => ({
+  tickerExchange: x.tickerExchange,
+  name: x.name || x.tickerExchange,
+  currency: x.ccy
+}));
 
   MARKET_INSTRUMENTS.length = 0;
   MARKET_INSTRUMENTS.push(...top20);
