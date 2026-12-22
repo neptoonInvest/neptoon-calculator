@@ -15410,7 +15410,41 @@ div:has(> #mywealth-history-canvas){
 
 }
 
+/* =====================================================
+   BOTTOM NAVIGATION · MOBILE POSITION & SAFE AREA
+===================================================== */
 
+@media (max-width: 600px) {
+
+  nav.bottom-nav {
+
+    --nav-safe: max(15px, env(safe-area-inset-bottom, 0px));
+    --nav-total: calc(52px + var(--nav-safe));
+
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    box-sizing: border-box !important;
+    height: var(--nav-total) !important;
+    padding-bottom: 0 !important;
+  }
+
+  nav.bottom-nav #bottom-nav.nav-inner {
+    height: var(--nav-total) !important;
+    grid-template-rows: var(--nav-total) !important;
+    padding-bottom: 0 !important;
+  }
+
+  nav.bottom-nav #bottom-nav .nav-tab {
+    box-sizing: border-box !important;
+    height: var(--nav-total) !important;
+    min-height: 52px !important;
+    padding-bottom: calc(6px + var(--nav-safe)) !important;
+  }
+
+}
 </style>
 
 
