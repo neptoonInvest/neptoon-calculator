@@ -63,11 +63,14 @@ def load_top20_stocks():
 
         payload = json.load(response)
 
-    instruments = (
-        payload
-        if isinstance(payload, list)
-        else payload["instruments"]
-    )
+    group = next(
+    g for g in payload["groups"]
+    if int(g["classNo"]) == 100
+)
+
+instruments = group["instruments"]
+
+print("Class 100 stocks loaded:", len(instruments))
 
     stocks = []
 
