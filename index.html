@@ -35372,21 +35372,24 @@ console.log("BOOT INDEX 8aa");
   renderLanguage();
   
 
-  /* ================================================
-     MARKET DATA
-  ================================================ */
-console.log("BOOT INDEX 9");
-  loadMarketPulse();
-	console.log("BOOT INDEX 9a");
+/* ================================================
+   MARKET DATA
+================================================ */
 
-  // Start loading instruments independently.
-  loadInstrumentDatabase();
+console.log("BOOT INDEX 9");
+
+await loadInstrumentDatabase();
+
 populateMarketInstruments();
 
+await loadMarketPulse();
 
-  /* ================================================
-     LOAD LIVE WEALTH PLANS
-  ================================================ */
+console.log("BOOT INDEX 9a");
+
+
+/* ================================================
+   LOAD LIVE WEALTH PLANS
+================================================ */
 
   // Wait for all 38 portfolio models and histories.
   await loadPortfolioDatabase();
