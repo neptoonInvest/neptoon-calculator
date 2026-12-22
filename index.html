@@ -33282,18 +33282,42 @@ window.addEventListener('resize', () => {
    10 STOCKS · EODHD TICKEREXCHANGE
 ===================================================== */
 
-const MARKET_INSTRUMENTS = [
-  { tickerExchange: 'AAPL.US', name: 'Apple', currency: 'USD' },
-  { tickerExchange: 'MSFT.US', name: 'Microsoft', currency: 'USD' },
-  { tickerExchange: 'NVDA.US', name: 'NVIDIA', currency: 'USD' },
-  { tickerExchange: 'GOOGL.US', name: 'Alphabet', currency: 'USD' },
-  { tickerExchange: 'AMZN.US', name: 'Amazon', currency: 'USD' },
-  { tickerExchange: 'META.US', name: 'Meta', currency: 'USD' },
-  { tickerExchange: 'ANT.US', name: 'Anthropic', currency: 'USD' },
-  { tickerExchange: 'RHM.XETRA', name: 'Rheinmetall', currency: 'EUR' },
-  { tickerExchange: 'NOVO-B.CO', name: 'Novo Nordisk', currency: 'DKK' },
-  { tickerExchange: 'ASML.AS', name: 'ASML', currency: 'EUR' }
-];
+/* =====================================================
+   26 · MARKET PULSE · DYNAMIC INSTRUMENTS
+   TOP 20 STOCKS · MARKET VALUE DKK DESC
+===================================================== */
+
+const MARKET_INSTRUMENTS = [];
+
+function populateMarketInstruments(){
+
+  const top20 = INSTRUMENT_STATE.all
+    .filter(x =>
+      Number(x.classNo) === 100 &&
+      x.tickerExchange &&
+      x.marketValueDKK != null &&
+      Number.isFinite(Number(x.marketValueDKK))
+    )
+    .sort((a, b) =>
+      Number(b.marketValueDKK) -
+      Number(a.marketValueDKK)
+    )
+    .slice(0, 20)
+    .map(x => ({
+      tickerExchange: x.tickerExchange,
+      name: x.shortName || x.instrumentName || x.tickerExchange,
+      currency: x.ccy
+    }));
+
+  MARKET_INSTRUMENTS.length = 0;
+  MARKET_INSTRUMENTS.push(...top20);
+
+  console.log(
+    "MARKET INSTRUMENTS POPULATED:",
+    MARKET_INSTRUMENTS.length
+  );
+
+}
 
 /* =====================================================
    27 · MARKET PULSE · GLOBAL STATE
@@ -35357,6 +35381,7 @@ console.log("BOOT INDEX 9");
 
   // Start loading instruments independently.
   loadInstrumentDatabase();
+populateMarketInstruments();
 
 
   /* ================================================
