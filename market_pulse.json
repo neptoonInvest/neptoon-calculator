@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:01:27.566571+00:00",
+  "updatedAt": "2026-12-24T20:01:17.615843+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 157.05,
@@ -59,7 +59,7 @@
     "IXIC.INDX": {
       "realtimePrice": 25187.1504,
       "return": 0.00632,
-      "timestamp": 1798137960
+      "timestamp": 1798139760
     },
     "LSMC.XETRA": {
       "realtimePrice": 91.22,
@@ -187,8 +187,8 @@
       "timestamp": 1798135200
     },
     "BRK-B.US": {
-      "realtimePrice": 587.84,
-      "return": 0.004134,
+      "realtimePrice": 587.459,
+      "return": 0.003483,
       "timestamp": 1798135260
     },
     "MU.US": {
@@ -202,8 +202,8 @@
       "timestamp": 1798135200
     },
     "V.US": {
-      "realtimePrice": 447.41,
-      "return": 0.015087999999999999,
+      "realtimePrice": 447.44,
+      "return": 0.015156000000000001,
       "timestamp": 1798135200
     },
     "JNJ.US": {
