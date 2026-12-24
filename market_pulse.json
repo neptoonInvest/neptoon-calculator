@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:01:10.557300+00:00",
+  "updatedAt": "2026-12-24T08:01:02.285602+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 152.91,
@@ -88,12 +88,12 @@
     },
     "FCHI.INDX": {
       "realtimePrice": 8355.6797,
-      "return": 0.016313,
+      "return": 0.010716000000000002,
       "timestamp": 1798045500
     },
     "EUNL.XETRA": {
       "realtimePrice": 131.24,
-      "return": 0.007407,
+      "return": 0.0,
       "timestamp": 1798043700
     },
     "MCD.US": {
@@ -163,17 +163,17 @@
     },
     "SAP.XETRA": {
       "realtimePrice": 189.72,
-      "return": 0.011948,
+      "return": 0.0,
       "timestamp": 1798043700
     },
     "SIE.XETRA": {
       "realtimePrice": 263.55,
-      "return": 0.014825,
+      "return": 0.0,
       "timestamp": 1798043760
     },
     "MC.PA": {
       "realtimePrice": 372.3,
-      "return": 0.013061,
+      "return": 0.0,
       "timestamp": 1798043700
     },
     "GOOG.US": {
