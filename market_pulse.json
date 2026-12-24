@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:01:00.422644+00:00",
+  "updatedAt": "2026-12-24T14:01:26.928570+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 152.91,
@@ -47,9 +47,9 @@
       "timestamp": 1798041540
     },
     "ASML.AS": {
-      "realtimePrice": 1274.4,
-      "return": 0.009666000000000001,
-      "timestamp": 1798116060
+      "realtimePrice": 1271.8,
+      "return": 0.007606000000000001,
+      "timestamp": 1798117200
     },
     "GSPC.INDX": {
       "realtimePrice": 7378.4399,
@@ -87,9 +87,9 @@
       "timestamp": 1798043700
     },
     "FCHI.INDX": {
-      "realtimePrice": 8388.1797,
-      "return": 0.0038900000000000002,
-      "timestamp": 1798116300
+      "realtimePrice": 8382.2002,
+      "return": 0.003174,
+      "timestamp": 1798119960
     },
     "EUNL.XETRA": {
       "realtimePrice": 131.24,
@@ -127,9 +127,9 @@
       "timestamp": 1798043760
     },
     "VIX.INDX": {
-      "realtimePrice": 15.6,
-      "return": -0.005102,
-      "timestamp": 1798116300
+      "realtimePrice": 15.42,
+      "return": -0.016582,
+      "timestamp": 1798119960
     },
     "AVGO.US": {
       "realtimePrice": 399.65,
@@ -172,9 +172,9 @@
       "timestamp": 1798043760
     },
     "MC.PA": {
-      "realtimePrice": 374.3,
-      "return": 0.005372,
-      "timestamp": 1798116300
+      "realtimePrice": 373.2,
+      "return": 0.002417,
+      "timestamp": 1798117320
     },
     "GOOG.US": {
       "realtimePrice": 285.5,
