@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T20:01:17.615843+00:00",
+  "updatedAt": "2026-12-25T06:01:13.867566+00:00",
   "quotes": {
     "ANT.US": {
       "realtimePrice": 157.05,
@@ -97,13 +97,13 @@
       "timestamp": 1798043700
     },
     "MCD.US": {
-      "realtimePrice": 287.03,
-      "return": 0.0076890000000000005,
+      "realtimePrice": 287.04,
+      "return": 0.007724,
       "timestamp": 1798135200
     },
     "NKE.US": {
-      "realtimePrice": 33.29,
-      "return": 0.008482,
+      "realtimePrice": 33.325,
+      "return": 0.009543000000000001,
       "timestamp": 1798135200
     },
     "MAERSK-B.CO": {
@@ -142,8 +142,8 @@
       "timestamp": 1798135200
     },
     "JPM.US": {
-      "realtimePrice": 311.5,
-      "return": 0.008123,
+      "realtimePrice": 311.72,
+      "return": 0.008834999999999999,
       "timestamp": 1798135200
     },
     "WMT.US": {
@@ -152,13 +152,13 @@
       "timestamp": 1798135200
     },
     "XOM.US": {
-      "realtimePrice": 160.16,
-      "return": 0.006157,
+      "realtimePrice": 160.04,
+      "return": 0.005403,
       "timestamp": 1798135320
     },
     "LLY.US": {
-      "realtimePrice": 1349.8101,
-      "return": 0.015483,
+      "realtimePrice": 1350.55,
+      "return": 0.016039,
       "timestamp": 1798135200
     },
     "SAP.XETRA": {
@@ -207,13 +207,13 @@
       "timestamp": 1798135200
     },
     "JNJ.US": {
-      "realtimePrice": 257.76,
-      "return": 0.006207000000000001,
+      "realtimePrice": 257.6,
+      "return": 0.005582,
       "timestamp": 1798135200
     },
     "MA.US": {
-      "realtimePrice": 685.49,
-      "return": 0.017999,
+      "realtimePrice": 685.28,
+      "return": 0.017686999999999998,
       "timestamp": 1798135200
     }
   }
